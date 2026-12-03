@@ -1,0 +1,1859 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Love With Care Hospital | Care, Coordination and Operations</title>
+  <meta name="description" content="Love With Care Hospital: patient services, health resources, referral support and hospital management in one place.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b2a5b'/%3E%3Cpath d='M26 12h12v14h14v12H38v14H26V38H12V26h14z' fill='white'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    const PALETTE = {
+      50: '#f0f5ff', 100: '#dfe9fd', 200: '#c2d5fb', 300: '#93b4f5', 400: '#5e8aea',
+      500: '#3866d6', 600: '#254cb4', 700: '#1c3c90', 800: '#102f6d', 900: '#0b2a5b', 950: '#061737'
+    };
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: { navy: PALETTE },
+          fontFamily: {
+            heading: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            body: ['Inter', 'system-ui', 'sans-serif']
+          },
+          boxShadow: { card: '0 10px 30px -12px rgba(11, 42, 91, 0.25)' }
+        }
+      }
+    };
+
+    const FALLBACK_IMAGE = 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(
+      '<svg xmlns="http://www.w3.org/2000/svg" width="600" height="400" viewBox="0 0 600 400">' +
+      '<rect width="600" height="400" fill="#dfe9fd"/>' +
+      '<path d="M270 130h60v50h50v60h-50v50h-60v-50h-50v-60h50z" fill="#0b2a5b"/>' +
+      '<text x="300" y="340" font-family="Arial, sans-serif" font-size="22" text-anchor="middle" fill="#0b2a5b">Love With Care Hospital</text>' +
+      '</svg>'
+    );
+
+    function imageFallback(img) {
+      img.onerror = null;
+      img.src = FALLBACK_IMAGE;
+    }
+  </script>
+  <style type="text/tailwindcss">
+    @layer components {
+      .btn { @apply inline-flex items-center justify-center rounded-xl px-5 py-3 text-sm font-semibold transition focus:outline-none focus-visible:ring-4 focus-visible:ring-navy-300; }
+      .btn-primary { @apply btn bg-navy-900 text-white hover:bg-navy-700; }
+      .btn-light { @apply btn bg-white text-navy-900 hover:bg-navy-100; }
+      .btn-outline { @apply btn border border-white/50 text-white hover:bg-white/10; }
+      .nav-link { @apply whitespace-nowrap rounded-lg px-3 py-2 text-sm font-semibold text-navy-900 hover:bg-navy-50 transition; }
+      .field-label { @apply mb-1.5 block text-sm font-semibold text-navy-900; }
+      .field { @apply w-full rounded-xl border border-navy-200 bg-white px-4 py-3 text-sm text-slate-800 focus:border-navy-600 focus:outline-none focus:ring-4 focus:ring-navy-100; }
+    }
+  </style>
+  <style>
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { scrollbar-width: none; }
+    .page-enter { animation: pageEnter .4s ease both; }
+    @keyframes pageEnter { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+    @media (prefers-reduced-motion: reduce) { .page-enter { animation: none; } html { scroll-behavior: auto !important; } }
+    #cctvWall:fullscreen { overflow: auto; padding: 1rem; }
+    #printArea { display: none; }
+    @media print {
+      body.printing-record > * { display: none !important; }
+      body.printing-record > #printArea { display: block !important; color: #000; font-size: 13px; }
+      #printArea h1 { font-size: 20px; font-weight: 700; }
+      #printArea h2 { font-size: 15px; font-weight: 700; margin: 16px 0 6px; }
+      #printArea table { width: 100%; border-collapse: collapse; }
+      #printArea th, #printArea td { border: 1px solid #555; padding: 6px 8px; text-align: left; vertical-align: top; overflow-wrap: anywhere; }
+    }
+
+    a[data-nav="home"] { color: #4338ca; border-bottom: 3px solid #4338ca; }
+    a[data-nav="home"][aria-current="page"] { background: #4338ca; color: #fff; }
+    #page-home { --accent: #4338ca; }
+    a[data-nav="catalog"] { color: #0f766e; border-bottom: 3px solid #0f766e; }
+    a[data-nav="catalog"][aria-current="page"] { background: #0f766e; color: #fff; }
+    #page-catalog { --accent: #0f766e; }
+    #page-catalog { background: #f0fdfa; }
+    #page-catalog h1, #page-catalog h2 { color: #0f766e; }
+    #page-catalog .btn-primary { background: #0f766e; }
+    #page-catalog .bg-navy-900 { background: #0f766e; }
+    #page-catalog .bg-navy-900 h1 { color: #fff; }
+    a[data-nav="booking"] { color: #c2410c; border-bottom: 3px solid #c2410c; }
+    a[data-nav="booking"][aria-current="page"] { background: #c2410c; color: #fff; }
+    #page-booking { --accent: #c2410c; }
+    #page-booking { background: #fff7ed; }
+    #page-booking h1, #page-booking h2 { color: #c2410c; }
+    #page-booking .btn-primary { background: #c2410c; }
+    #page-booking .bg-navy-900 { background: #c2410c; }
+    #page-booking .bg-navy-900 h1 { color: #fff; }
+    a[data-nav="about"] { color: #7e22ce; border-bottom: 3px solid #7e22ce; }
+    a[data-nav="about"][aria-current="page"] { background: #7e22ce; color: #fff; }
+    #page-about { --accent: #7e22ce; }
+    #page-about { background: #faf5ff; }
+    #page-about h1, #page-about h2 { color: #7e22ce; }
+    #page-about .btn-primary { background: #7e22ce; }
+    #page-about .bg-navy-900 { background: #7e22ce; }
+    #page-about .bg-navy-900 h1 { color: #fff; }
+    a[data-nav="doctors"] { color: #0369a1; border-bottom: 3px solid #0369a1; }
+    a[data-nav="doctors"][aria-current="page"] { background: #0369a1; color: #fff; }
+    #page-doctors { --accent: #0369a1; }
+    #page-doctors { background: #f0f9ff; }
+    #page-doctors h1, #page-doctors h2 { color: #0369a1; }
+    #page-doctors .btn-primary { background: #0369a1; }
+    #page-doctors .bg-navy-900 { background: #0369a1; }
+    #page-doctors .bg-navy-900 h1 { color: #fff; }
+    a[data-nav="record"] { color: #be185d; border-bottom: 3px solid #be185d; }
+    a[data-nav="record"][aria-current="page"] { background: #be185d; color: #fff; }
+    #page-record { --accent: #be185d; }
+    #page-record { background: #fdf2f8; }
+    #page-record h1, #page-record h2 { color: #be185d; }
+    #page-record .btn-primary { background: #be185d; }
+    #page-record .bg-navy-900 { background: #be185d; }
+    #page-record .bg-navy-900 h1 { color: #fff; }
+    a[data-nav="cctv"] { color: #334155; border-bottom: 3px solid #334155; }
+    a[data-nav="cctv"][aria-current="page"] { background: #334155; color: #fff; }
+    #page-cctv { --accent: #334155; }
+    a[data-nav="health"] { color: #15803d; border-bottom: 3px solid #15803d; }
+    a[data-nav="health"][aria-current="page"] { background: #15803d; color: #fff; }
+    #page-health { --accent: #15803d; }
+    #page-health { background: #f0fdf4; }
+    #page-health h1, #page-health h2 { color: #15803d; }
+    #page-health .btn-primary { background: #15803d; }
+    #page-health .bg-navy-900 { background: #15803d; }
+    #page-health .bg-navy-900 h1 { color: #fff; }
+    a[data-nav="report"] { color: #a16207; border-bottom: 3px solid #a16207; }
+    a[data-nav="report"][aria-current="page"] { background: #a16207; color: #fff; }
+    #page-report { --accent: #a16207; }
+    #page-report { background: #fefce8; }
+    #page-report h1, #page-report h2 { color: #a16207; }
+    #page-report .btn-primary { background: #a16207; }
+    #page-report .bg-navy-900 { background: #a16207; }
+    #page-report .bg-navy-900 h1 { color: #fff; }
+    a[data-nav="donor"] { color: #b91c1c; border-bottom: 3px solid #b91c1c; }
+    a[data-nav="donor"][aria-current="page"] { background: #b91c1c; color: #fff; }
+    #page-donor { --accent: #b91c1c; }
+    #page-donor { background: #fef2f2; }
+    #page-donor h1, #page-donor h2 { color: #b91c1c; }
+    #page-donor .btn-primary { background: #b91c1c; }
+    #page-donor .bg-navy-900 { background: #b91c1c; }
+    #page-donor .bg-navy-900 h1 { color: #fff; }
+    a[data-nav="attender"] { color: #6d28d9; border-bottom: 3px solid #6d28d9; }
+    a[data-nav="attender"][aria-current="page"] { background: #6d28d9; color: #fff; }
+    #page-attender { --accent: #6d28d9; }
+    #page-attender { background: #f5f3ff; }
+    #page-attender h1, #page-attender h2 { color: #6d28d9; }
+    #page-attender .btn-primary { background: #6d28d9; }
+    #page-attender .bg-navy-900 { background: #6d28d9; }
+    #page-attender .bg-navy-900 h1 { color: #fff; }
+    a[data-nav="ambulance"] { color: #dc2626; border-bottom: 3px solid #dc2626; }
+    a[data-nav="ambulance"][aria-current="page"] { background: #dc2626; color: #fff; }
+    #page-ambulance { --accent: #dc2626; }
+    #page-ambulance { background: #fff1f2; }
+    #page-ambulance h1, #page-ambulance h2 { color: #dc2626; }
+    #page-ambulance .btn-primary { background: #dc2626; }
+    #page-ambulance .bg-navy-900 { background: #dc2626; }
+    #page-ambulance .bg-navy-900 h1 { color: #fff; }
+    a[data-nav="login"] { color: #4338ca; border-bottom: 3px solid #4338ca; }
+    a[data-nav="login"][aria-current="page"] { background: #4338ca; color: #fff; }
+    #page-login { --accent: #4338ca; }
+    #page-login { background: #eef2ff; }
+    #page-login h1, #page-login h2 { color: #4338ca; }
+    #page-login .btn-primary { background: #4338ca; }
+    #page-login .bg-navy-900 { background: #4338ca; }
+    #page-login .bg-navy-900 h1 { color: #fff; }
+    #page-home a.tile[href="#ambulance"] { background: #dc2626; }
+    #page-home a.tile[href="#health"] { background: #15803d; }
+    #page-home a.tile[href="#report"] { background: #a16207; }
+    #page-home a.tile[href="#donor"] { background: #be123c; }
+    #page-home a.tile[href="#attender"] { background: #6d28d9; }
+    #page-home > div:first-child { background: linear-gradient(135deg, #312e81, #7e22ce 55%, #be185d); }
+    #highlightGrid button:nth-child(1) { background: #ecfdf5; border-top: 6px solid #059669; }
+    #highlightGrid button:nth-child(2) { background: #eff6ff; border-top: 6px solid #2563eb; }
+    #highlightGrid button:nth-child(3) { background: #fff7ed; border-top: 6px solid #ea580c; }
+    #highlightGrid button:nth-child(4) { background: #faf5ff; border-top: 6px solid #9333ea; }
+    .star { font-size: 2.75rem; line-height: 1; color: #cbd5e1; padding: 0 .15rem; }
+    .star.on { color: #f59e0b; }
+  </style>
+</head>
+<body class="flex min-h-screen flex-col bg-white font-body text-slate-700 antialiased">
+
+  <div class="bg-navy-950 px-4 py-2 text-center text-xs text-white sm:text-sm">
+    Medical emergency? Call <a href="tel:108" class="font-bold underline">108</a> for an ambulance. Do not wait for an online reply.
+  </div>
+
+  <header class="sticky top-0 z-40 border-b border-navy-100 bg-white/95 backdrop-blur">
+    <nav class="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6" aria-label="Main">
+      <a href="#home" class="flex items-center gap-3">
+        <span class="grid h-11 w-11 place-items-center rounded-xl bg-navy-900">
+          <svg class="h-6 w-6 text-white" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/></svg>
+        </span>
+        <span class="leading-tight">
+          <span class="block font-heading text-base font-extrabold uppercase text-navy-900 sm:text-lg">Love With Care</span>
+          <span class="block text-xs text-slate-500">Hospital</span>
+        </span>
+      </a>
+      <div class="hidden flex-wrap items-center justify-end gap-0.5 xl:flex">
+        <a href="#home" data-nav="home" class="nav-link">Home</a>
+        <a href="#catalog" data-nav="catalog" class="nav-link">Catalog</a>
+        <a href="#booking" data-nav="booking" class="nav-link">Book / Contact</a>
+        <a href="#about" data-nav="about" class="nav-link">About</a>
+        <a href="#doctors" data-nav="doctors" class="nav-link">Doctors</a>
+        <a href="#record" data-nav="record" class="nav-link">Patient Record</a>
+        <a href="#cctv" data-nav="cctv" class="nav-link">CCTV</a>
+        <a href="#health" data-nav="health" class="nav-link">Body Check</a>
+        <a href="#report" data-nav="report" class="nav-link">Medical Report</a>
+        <a href="#donor" data-nav="donor" class="nav-link">Blood Donor</a>
+        <a href="#attender" data-nav="attender" class="nav-link">Attender</a>
+        <a href="#ambulance" data-nav="ambulance" class="nav-link">Ambulance</a>
+        <a href="tel:+916380995380" class="btn-primary ml-3">Call 63809 95380</a>
+      </div>
+      <button id="menuButton" type="button" class="rounded-lg p-2 text-navy-900 hover:bg-navy-50 xl:hidden" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobileMenu">
+        <svg class="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </nav>
+    <div id="mobileMenu" class="hidden border-t border-navy-100 bg-white px-4 py-3 xl:hidden">
+      <div class="flex flex-col gap-1">
+        <a href="#home" data-nav="home" class="nav-link">Home</a>
+        <a href="#catalog" data-nav="catalog" class="nav-link">Catalog</a>
+        <a href="#booking" data-nav="booking" class="nav-link">Book / Contact</a>
+        <a href="#about" data-nav="about" class="nav-link">About</a>
+        <a href="#doctors" data-nav="doctors" class="nav-link">Doctors</a>
+        <a href="#record" data-nav="record" class="nav-link">Patient Record</a>
+        <a href="#cctv" data-nav="cctv" class="nav-link">CCTV</a>
+        <a href="#health" data-nav="health" class="nav-link">Body Check</a>
+        <a href="#report" data-nav="report" class="nav-link">Medical Report</a>
+        <a href="#donor" data-nav="donor" class="nav-link">Blood Donor</a>
+        <a href="#attender" data-nav="attender" class="nav-link">Attender</a>
+        <a href="#ambulance" data-nav="ambulance" class="nav-link">Ambulance</a>
+        <a href="tel:+916380995380" class="btn-primary mt-2">Call 63809 95380</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1">
+    <div id="ambBanner" class="hidden bg-red-700 px-4 py-3 text-center text-sm font-bold text-white" role="alert"></div>
+    <div id="backBar" class="hidden mx-auto w-full max-w-7xl px-4 pt-3 sm:px-6">
+      <button id="backButton" type="button" class="btn border border-navy-200 bg-white text-navy-900 hover:bg-navy-50" aria-label="Go back">← Back</button>
+    </div>
+
+    <div id="staffBar" class="hidden border-b border-navy-100 bg-navy-100 px-4 py-2 text-sm text-navy-900">
+      <div class="mx-auto flex max-w-7xl items-center justify-between gap-3">
+        <p class="min-w-0 truncate">Signed in as <strong id="staffDisplay"></strong></p>
+        <button id="logoutButton" type="button" class="shrink-0 font-semibold underline">Log out</button>
+      </div>
+    </div>
+
+    <section id="page-login" data-page="login" class="hidden bg-navy-50">
+      <div class="mx-auto max-w-md px-4 py-16">
+        <form id="loginForm" class="rounded-3xl bg-white p-6 shadow-card sm:p-8">
+          <h1 class="font-heading text-2xl font-extrabold text-navy-900">Staff Login</h1>
+          <p class="mt-2 text-sm">Sign in to open CCTV and patient records.</p>
+          <label for="staffName" class="field-label mt-6">Staff name</label>
+          <input id="staffName" type="text" class="field" maxlength="40" autocomplete="username" required>
+          <label for="staffPassword" class="field-label mt-4">Password</label>
+          <input id="staffPassword" type="password" class="field" autocomplete="current-password" required>
+          <p id="loginError" class="mt-4 hidden rounded-xl bg-red-50 px-4 py-3 text-sm font-medium text-red-700" role="alert"></p>
+          <button type="submit" class="btn-primary mt-6 w-full">Log in</button>
+        </form>
+      </div>
+    </section>
+
+    <section id="page-home" data-page="home">
+      <div class="bg-gradient-to-br from-navy-950 via-navy-900 to-navy-700 text-white">
+        <div class="mx-auto grid max-w-7xl items-center gap-10 px-4 py-16 sm:px-6 lg:grid-cols-2 lg:py-24">
+          <div>
+            <p class="mb-4 inline-block rounded-full bg-white/10 px-4 py-1.5 text-sm font-medium">Patients, families, referrers and hospital teams</p>
+            <h1 class="font-heading text-4xl font-extrabold leading-tight sm:text-5xl lg:text-6xl">Connected care for every patient, every day.</h1>
+            <p class="mt-5 max-w-xl text-base text-navy-100 sm:text-lg">Find services, request appointments, check beds and medicines, send referrals and coordinate hospital operations from one place.</p>
+            <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+              <a href="#booking" class="btn-light">Book an Appointment</a>
+              <a href="#catalog" class="btn-outline">Explore the Catalog</a>
+              <button type="button" data-enquire-category="Emergency Alert" class="btn bg-red-600 text-white hover:bg-red-700">Send Emergency Alert</button>
+            </div>
+          </div>
+          <div class="relative">
+            <img src="https://images.unsplash.com/photo-1587351021759-3e566b6af7cc?auto=format&fit=crop&w=1000&q=80" alt="Hospital building exterior" class="h-72 w-full rounded-3xl object-cover shadow-2xl sm:h-96" onerror="imageFallback(this)">
+            <div class="absolute -bottom-5 left-4 rounded-2xl bg-white p-4 text-navy-900 shadow-card sm:left-8">
+              <p class="font-heading text-2xl font-extrabold">24 × 7</p>
+              <p class="text-sm text-slate-600">Emergency and pharmacy desk</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mx-auto max-w-7xl px-4 pt-14 sm:px-6">
+        <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+          <a href="#ambulance" class="tile rounded-2xl bg-red-600 p-5 text-center font-bold text-white shadow-card">🚑 Patient in Ambulance</a>
+          <a href="#health" class="tile rounded-2xl bg-navy-900 p-5 text-center font-bold text-white shadow-card">🧍 Full Body Check</a>
+          <a href="#report" class="tile rounded-2xl bg-navy-900 p-5 text-center font-bold text-white shadow-card">📊 Medical Report</a>
+          <a href="#donor" class="tile rounded-2xl bg-navy-900 p-5 text-center font-bold text-white shadow-card">🩸 Blood Donor</a>
+          <a href="#attender" class="tile rounded-2xl bg-navy-900 p-5 text-center font-bold text-white shadow-card">🧑‍⚕️ Patient Attender</a>
+        </div>
+        <div class="mt-8 rounded-3xl border border-navy-100 bg-navy-50 p-5 sm:p-8">
+          <h2 class="font-heading text-2xl font-bold text-navy-900">🎙️ Voice Assistant</h2>
+          <p class="mt-2 text-sm">Choose your language, tap Speak, and say for example "ambulance", "doctor", "blood" or "report".</p>
+          <div class="mt-4 flex flex-col gap-3 sm:flex-row">
+            <label for="voiceLang" class="sr-only">Voice language</label>
+            <select id="voiceLang" class="field sm:max-w-xs"></select>
+            <button id="voiceButton" type="button" class="btn-primary">Speak</button>
+          </div>
+          <p id="voiceStatus" class="mt-3 text-sm font-semibold text-navy-900" aria-live="polite"></p>
+        </div>
+      </div>
+
+      <div class="mx-auto max-w-7xl px-4 py-16 sm:px-6">
+        <h2 class="font-heading text-3xl font-bold text-navy-900">How we can help</h2>
+        <p class="mt-2 max-w-2xl">Choose a starting point and we will take you to the matching options.</p>
+        <div id="highlightGrid" class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4"></div>
+      </div>
+
+      <div class="mx-auto max-w-3xl px-4 pb-16 sm:px-6">
+        <form id="ratingForm" class="rounded-3xl p-6 text-center shadow-card sm:p-8" style="background:#fffbeb;border:2px solid #f59e0b">
+          <h2 class="font-heading text-2xl font-bold" style="color:#92400e">Rate our hospital</h2>
+          <div id="stars" class="mt-3" role="group" aria-label="Star rating"></div>
+          <label for="ratingText" class="sr-only">Comment</label>
+          <textarea id="ratingText" rows="2" maxlength="300" class="field mt-3" placeholder="Your comment (optional)"></textarea>
+          <button type="submit" class="btn mt-3 text-white" style="background:#b45309">Submit rating</button>
+          <p id="ratingStatus" class="mt-3 text-sm font-semibold" aria-live="polite"></p>
+          <p id="ratingSummary" class="mt-1 text-sm"></p>
+        </form>
+      </div>
+
+      <div class="bg-navy-50">
+        <div class="mx-auto flex max-w-7xl flex-col items-start justify-between gap-6 px-4 py-12 sm:px-6 md:flex-row md:items-center">
+          <div>
+            <h2 class="font-heading text-2xl font-bold text-navy-900">Referring a patient?</h2>
+            <p class="mt-2">Share the referral details and our coordination desk will follow up on WhatsApp.</p>
+          </div>
+          <button type="button" data-enquire-category="Referral Networks" class="btn-primary">Start a Referral</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="page-catalog" data-page="catalog" class="hidden">
+      <div class="bg-navy-900 text-white">
+        <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6">
+          <h1 class="font-heading text-3xl font-extrabold sm:text-4xl">Services and Resources Catalog</h1>
+          <p class="mt-3 max-w-2xl text-navy-100">Filter by category or search by keyword. Prices and operational figures shown are sample information. Please confirm them with the hospital.</p>
+        </div>
+      </div>
+      <div class="mx-auto max-w-7xl px-4 py-10 sm:px-6">
+        <label for="catalogSearch" class="field-label">Search the catalog</label>
+        <input id="catalogSearch" type="search" class="field max-w-md" placeholder="Try bed, pharmacy, referral or diabetes">
+        <div id="filterTabs" class="no-scrollbar mt-6 flex gap-2 overflow-x-auto pb-2 lg:flex-wrap lg:overflow-visible" role="group" aria-label="Category filters"></div>
+        <p id="resultCount" class="mt-4 text-sm text-slate-500" aria-live="polite"></p>
+        <div id="catalogGrid" class="mt-4 grid gap-6 sm:grid-cols-2 lg:grid-cols-3"></div>
+        <div id="emptyState" class="mt-6 hidden rounded-2xl border border-dashed border-navy-300 bg-navy-50 p-10 text-center">
+          <p class="font-heading text-lg font-bold text-navy-900">No matching items</p>
+          <p class="mt-1 text-sm">Try another keyword or show every category.</p>
+          <button id="clearFilters" type="button" class="btn-primary mt-4">Show all items</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="page-booking" data-page="booking" class="hidden bg-navy-50">
+      <div class="mx-auto grid max-w-7xl gap-8 px-4 py-12 sm:px-6 lg:grid-cols-3">
+        <aside class="space-y-5">
+          <h1 class="font-heading text-3xl font-extrabold text-navy-900 sm:text-4xl">Book or Contact Us</h1>
+          <p>Select a category and the form adjusts to ask only for what is needed. Your request opens in WhatsApp, where you review it and press send.</p>
+          <div class="rounded-2xl bg-navy-900 p-6 text-white">
+            <h2 class="font-heading text-lg font-bold">Hospital desk</h2>
+            <p class="mt-2 text-sm text-navy-100">Phone and WhatsApp</p>
+            <a href="tel:+916380995380" class="font-heading text-2xl font-extrabold">+91 63809 95380</a>
+            <p class="mt-4 text-sm text-navy-100">A request is confirmed only after the hospital replies.</p>
+          </div>
+          <div class="rounded-2xl border border-red-200 bg-red-50 p-5 text-sm text-red-800">
+            <strong>Life-threatening situation?</strong> Call <a href="tel:108" class="font-bold underline">108</a> immediately.
+          </div>
+        </aside>
+
+        <form id="bookingForm" class="rounded-3xl bg-white p-5 shadow-card sm:p-8 lg:col-span-2">
+          <div class="grid gap-5 sm:grid-cols-2">
+            <div>
+              <label for="fullName" class="field-label">Full name *</label>
+              <input id="fullName" type="text" class="field" autocomplete="name" required>
+            </div>
+            <div>
+              <label for="phone" class="field-label">Mobile number *</label>
+              <input id="phone" type="tel" class="field" autocomplete="tel" inputmode="tel" placeholder="10-digit mobile number" required>
+            </div>
+            <div>
+              <label for="email" class="field-label">Email (optional)</label>
+              <input id="email" type="email" class="field" autocomplete="email">
+            </div>
+            <div>
+              <label for="requesterType" class="field-label">I am a *</label>
+              <select id="requesterType" class="field" required>
+                <option value="">Select one</option>
+                <option>Patient</option>
+                <option>Family member or caregiver</option>
+                <option>Referring doctor or clinic</option>
+                <option>Hospital staff</option>
+                <option>Community or partner organisation</option>
+              </select>
+            </div>
+            <div>
+              <label for="categorySelect" class="field-label">Category *</label>
+              <select id="categorySelect" class="field" required></select>
+            </div>
+            <div>
+              <label for="itemSelect" class="field-label">Service or item *</label>
+              <select id="itemSelect" class="field" required></select>
+              <p id="itemDetail" class="mt-1.5 text-xs text-slate-500" aria-live="polite"></p>
+            </div>
+          </div>
+
+          <div id="dynamicFields" class="mt-5 grid gap-5 sm:grid-cols-2"></div>
+          <p id="calculation" class="mt-4 hidden rounded-xl bg-navy-50 px-4 py-3 text-sm font-semibold text-navy-900" aria-live="polite"></p>
+
+          <div id="scheduleFields" class="mt-5 grid gap-5 sm:grid-cols-2">
+            <div>
+              <label for="preferredDate" class="field-label">Preferred date *</label>
+              <input id="preferredDate" type="date" class="field">
+            </div>
+            <div>
+              <label for="preferredTime" class="field-label">Preferred time slot *</label>
+              <select id="preferredTime" class="field">
+                <option value="">Select a slot</option>
+                <option>Morning (9 AM to 12 PM)</option>
+                <option>Afternoon (12 PM to 4 PM)</option>
+                <option>Evening (4 PM to 8 PM)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="mt-5">
+            <label for="message" class="field-label">Message (optional)</label>
+            <textarea id="message" rows="4" maxlength="600" class="field" placeholder="Add anything we should know"></textarea>
+          </div>
+          <label class="mt-5 flex items-start gap-3 text-sm">
+            <input id="consent" type="checkbox" class="mt-1 h-4 w-4 accent-blue-900" required>
+            <span>I agree to share these details with the hospital through WhatsApp. I will include only the information that is necessary.</span>
+          </label>
+          <p id="formError" class="mt-4 hidden rounded-xl bg-red-50 px-4 py-3 text-sm font-medium text-red-700" role="alert"></p>
+          <button type="submit" class="btn-primary mt-6 w-full">Continue to WhatsApp</button>
+          <div id="formSuccess" class="mt-4 hidden rounded-xl bg-green-50 px-4 py-3 text-sm text-green-800" role="status">
+            Your message is ready. Press send in WhatsApp to deliver it. If WhatsApp did not open,
+            <a id="whatsappLink" href="#booking" target="_blank" rel="noopener" class="font-bold underline">open it here</a>.
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section id="page-about" data-page="about" class="hidden">
+      <div class="mx-auto grid max-w-7xl items-center gap-10 px-4 py-14 sm:px-6 lg:grid-cols-2">
+        <div>
+          <h1 class="font-heading text-3xl font-extrabold text-navy-900 sm:text-4xl">About Love With Care Hospital</h1>
+          <p class="mt-5">Love With Care brings clinical services and day-to-day hospital management together. We plan care around who our patients are, the language they speak, their family and cultural needs, and how they reach us.</p>
+          <p class="mt-4">Behind the front desk, our teams track beds, medicines, equipment, staff timings, efficiency and growth, so that decisions are quick and well informed.</p>
+          <ul class="mt-6 space-y-3 font-medium text-navy-900">
+            <li class="flex gap-3"><span aria-hidden="true">✚</span>Respectful care for every age, background and ability</li>
+            <li class="flex gap-3"><span aria-hidden="true">✚</span>Clear referral pathways with partner clinics</li>
+            <li class="flex gap-3"><span aria-hidden="true">✚</span>Self-management support that continues at home</li>
+          </ul>
+        </div>
+        <img src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=1000&q=80" alt="Medical professionals at work" class="h-80 w-full rounded-3xl object-cover shadow-card lg:h-[28rem]" onerror="imageFallback(this)">
+      </div>
+
+      <div class="bg-navy-900 text-white">
+        <div class="mx-auto max-w-7xl px-4 py-14 sm:px-6">
+          <h2 class="font-heading text-2xl font-bold sm:text-3xl">Key metrics</h2>
+          <p class="mt-2 text-sm text-navy-200">Illustrative sample figures. Replace with verified hospital data before publishing.</p>
+          <div id="statsGrid" class="mt-8 grid grid-cols-2 gap-4 lg:grid-cols-4"></div>
+        </div>
+      </div>
+
+      <div class="mx-auto max-w-7xl px-4 py-14 sm:px-6">
+        <h2 class="font-heading text-2xl font-bold text-navy-900">Department efficiency snapshot</h2>
+        <p class="mt-2 text-sm text-slate-500">Sample targets achieved this month.</p>
+        <div id="efficiencyBars" class="mt-6 grid gap-5 md:grid-cols-2"></div>
+        <a href="#booking" class="btn-primary mt-10">Talk to our team</a>
+      </div>
+    </section>
+    <section id="page-doctors" data-page="doctors" class="hidden">
+      <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6">
+        <h1 class="font-heading text-3xl font-extrabold text-navy-900 sm:text-4xl">Our Doctors</h1>
+        <p class="mt-2 text-sm text-slate-500">Sample profiles. Replace with verified names, qualifications and experience before publishing.</p>
+        <div id="doctorGrid" class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4"></div>
+      </div>
+    </section>
+
+    <section id="page-record" data-page="record" class="hidden bg-navy-50">
+      <div class="mx-auto max-w-5xl px-4 py-12 sm:px-6">
+        <h1 class="font-heading text-3xl font-extrabold text-navy-900 sm:text-4xl">Patient Record and Medicines</h1>
+        <p class="mt-2">For hospital staff. Details are not saved or sent anywhere. Print before you close or reload the page.</p>
+        <form id="recordForm" class="mt-6 space-y-6" autocomplete="off">
+          <div class="rounded-3xl bg-white p-5 shadow-card sm:p-8">
+            <h2 class="font-heading text-xl font-bold text-navy-900">Patient details</h2>
+            <div class="mt-4 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              <div>
+                <label for="recName" class="field-label">Patient name *</label>
+                <input id="recName" data-label="Patient name" type="text" class="field" maxlength="60" required>
+              </div>
+              <div>
+                <label for="recId" class="field-label">Patient ID</label>
+                <input id="recId" data-label="Patient ID" type="text" class="field" maxlength="30">
+              </div>
+              <div>
+                <label for="recAge" class="field-label">Age (years) *</label>
+                <input id="recAge" data-label="Age (years)" type="number" class="field" min="0" max="120" required>
+              </div>
+              <div>
+                <label for="recDate" class="field-label">Visit date *</label>
+                <input id="recDate" data-label="Visit date" type="date" class="field"  required>
+              </div>
+              <div>
+                <label for="recDoctor" class="field-label">Consulting doctor *</label>
+                <input id="recDoctor" data-label="Consulting doctor" type="text" class="field" maxlength="60" required>
+              </div>
+            </div>
+          </div>
+          <div class="rounded-3xl bg-white p-5 shadow-card sm:p-8">
+            <h2 class="font-heading text-xl font-bold text-navy-900">Vitals</h2>
+            <div class="mt-4 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              <div>
+                <label for="recSys" class="field-label">BP upper / systolic (mmHg)</label>
+                <input id="recSys" data-label="BP upper / systolic (mmHg)" type="number" class="field" min="40" max="300">
+              </div>
+              <div>
+                <label for="recDia" class="field-label">BP lower / diastolic (mmHg)</label>
+                <input id="recDia" data-label="BP lower / diastolic (mmHg)" type="number" class="field" min="20" max="200">
+              </div>
+              <div>
+                <label for="recTemp" class="field-label">Temperature (°F)</label>
+                <input id="recTemp" data-label="Temperature (°F)" type="number" class="field" min="85" max="115" step="0.1">
+              </div>
+              <div>
+                <label for="recWeight" class="field-label">Weight (kg)</label>
+                <input id="recWeight" data-label="Weight (kg)" type="number" class="field" min="0.5" max="350" step="0.1">
+              </div>
+              <div>
+                <label for="recHeight" class="field-label">Height (cm)</label>
+                <input id="recHeight" data-label="Height (cm)" type="number" class="field" min="30" max="250" step="0.1">
+              </div>
+              <div>
+                <label for="recFat" class="field-label">Body fat (%)</label>
+                <input id="recFat" data-label="Body fat (%)" type="number" class="field" min="1" max="75" step="0.1">
+              </div>
+            </div>
+            <p id="bmiResult" class="mt-5 rounded-xl bg-navy-50 px-4 py-3 text-sm font-semibold text-navy-900" aria-live="polite"></p>
+          </div>
+          <div class="rounded-3xl bg-white p-5 shadow-card sm:p-8">
+            <h2 class="font-heading text-xl font-bold text-navy-900">Medicines</h2>
+            <p class="mt-1 text-sm text-slate-500">Enter exactly as prescribed by the doctor.</p>
+            <div id="medicineRows" class="mt-4 space-y-4"></div>
+            <button id="addMedicine" type="button" class="btn mt-4 border border-navy-200 text-navy-900 hover:bg-navy-50">+ Add another medicine</button>
+          </div>
+          <div class="flex flex-col gap-3 sm:flex-row">
+            <button type="submit" class="btn-primary">Print patient summary</button>
+            <button id="clearRecord" type="button" class="btn border border-navy-200 bg-white text-navy-900 hover:bg-navy-100">Clear for next patient</button>
+          </div>
+          <p id="recordError" class="hidden text-sm font-semibold text-red-700" role="alert"></p>
+        </form>
+      </div>
+    </section>
+
+    <section id="page-health" data-page="health" class="hidden bg-navy-50">
+      <div class="mx-auto max-w-5xl px-4 py-8 sm:px-6">
+        <h1 class="font-heading text-3xl font-extrabold text-navy-900 sm:text-4xl">Full Body Check</h1>
+        <p class="mt-2 text-sm">Enter the readings you have. Results compare them with general adult resting ranges. This is a screening aid, not a diagnosis.</p>
+<form id="healthForm" class="mt-6 rounded-3xl bg-white p-5 shadow-card sm:p-8" autocomplete="off"><div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3"><div><label for="hName" class="field-label">Patient name *</label><input id="hName" type="text" class="field" required></div><div><label for="hTemp" class="field-label">Temperature (°F)</label><input id="hTemp" type="number" class="field" min="85" max="115" step="0.1"></div><div><label for="hPulse" class="field-label">Pulse (beats/min)</label><input id="hPulse" type="number" class="field" min="20" max="250" step="0.1"></div><div><label for="hSys" class="field-label">BP upper (mmHg)</label><input id="hSys" type="number" class="field" min="40" max="300" step="0.1"></div><div><label for="hDia" class="field-label">BP lower (mmHg)</label><input id="hDia" type="number" class="field" min="20" max="200" step="0.1"></div><div><label for="hSpo" class="field-label">Oxygen SpO2 (%)</label><input id="hSpo" type="number" class="field" min="40" max="100" step="0.1"></div><div><label for="hResp" class="field-label">Breathing (per min)</label><input id="hResp" type="number" class="field" min="4" max="80" step="0.1"></div><div><label for="hSugar" class="field-label">Fasting sugar (mg/dL)</label><input id="hSugar" type="number" class="field" min="20" max="700" step="0.1"></div><div><label for="hHb" class="field-label">Haemoglobin (g/dL)</label><input id="hHb" type="number" class="field" min="2" max="25" step="0.1"></div><div><label for="hWeight" class="field-label">Weight (kg)</label><input id="hWeight" type="number" class="field" min="20" max="350" step="0.1"></div><div><label for="hHeight" class="field-label">Height (cm)</label><input id="hHeight" type="number" class="field" min="100" max="250" step="0.1"></div><div><label for="part0" class="field-label">Head and neck</label><select id="part0" class="field"><option>Normal</option><option>Pain</option><option>Swelling</option><option>Injury</option><option>Other problem</option></select></div><div><label for="part1" class="field-label">Eyes, ears, nose, throat</label><select id="part1" class="field"><option>Normal</option><option>Pain</option><option>Swelling</option><option>Injury</option><option>Other problem</option></select></div><div><label for="part2" class="field-label">Chest and lungs</label><select id="part2" class="field"><option>Normal</option><option>Pain</option><option>Swelling</option><option>Injury</option><option>Other problem</option></select></div><div><label for="part3" class="field-label">Abdomen</label><select id="part3" class="field"><option>Normal</option><option>Pain</option><option>Swelling</option><option>Injury</option><option>Other problem</option></select></div><div><label for="part4" class="field-label">Back</label><select id="part4" class="field"><option>Normal</option><option>Pain</option><option>Swelling</option><option>Injury</option><option>Other problem</option></select></div><div><label for="part5" class="field-label">Arms and hands</label><select id="part5" class="field"><option>Normal</option><option>Pain</option><option>Swelling</option><option>Injury</option><option>Other problem</option></select></div><div><label for="part6" class="field-label">Legs and feet</label><select id="part6" class="field"><option>Normal</option><option>Pain</option><option>Swelling</option><option>Injury</option><option>Other problem</option></select></div><div><label for="part7" class="field-label">Skin</label><select id="part7" class="field"><option>Normal</option><option>Pain</option><option>Swelling</option><option>Injury</option><option>Other problem</option></select></div></div><button type="submit" class="btn-primary mt-6">Check condition</button></form><div id="healthResult" class="mt-6 hidden rounded-3xl bg-white p-6 shadow-card" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section id="page-report" data-page="report" class="hidden bg-navy-50">
+      <div class="mx-auto max-w-5xl px-4 py-8 sm:px-6">
+        <h1 class="font-heading text-3xl font-extrabold text-navy-900 sm:text-4xl">Medical Report</h1>
+        <p class="mt-2 text-sm">Add readings over several visits to draw the graph. Each Full Body Check also adds a point. Data is cleared on reload.</p>
+<form id="reportForm" class="mt-6 rounded-3xl bg-white p-5 shadow-card sm:p-8" autocomplete="off"><div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3"><div><label for="rName" class="field-label">Patient name *</label><input id="rName" type="text" class="field" required></div><div><label for="rDate" class="field-label">Date *</label><input id="rDate" type="date" class="field" required></div><div><label for="rPulse" class="field-label">Pulse</label><input id="rPulse" type="number" class="field" min="20" max="250" step="0.1"></div><div><label for="rSys" class="field-label">BP upper</label><input id="rSys" type="number" class="field" min="40" max="300" step="0.1"></div><div><label for="rSugar" class="field-label">Sugar (mg/dL)</label><input id="rSugar" type="number" class="field" min="20" max="700" step="0.1"></div></div><button type="submit" class="btn-primary mt-6">Add reading</button></form><div class="mt-6 rounded-3xl bg-white p-5 shadow-card"><div class="grid gap-4 sm:grid-cols-2"><div><label for="rPatient" class="field-label">Show patient</label><select id="rPatient" class="field"></select></div><div><label for="rMetric" class="field-label">Graph</label><select id="rMetric" class="field"><option>Pulse</option><option>BP upper</option><option>Sugar</option></select></div></div><div id="chart" class="mt-4"></div><div id="reportTable" class="mt-4 overflow-x-auto text-sm"></div><button id="printReport" type="button" class="btn-primary mt-4">Print report</button></div>
+      </div>
+    </section>
+
+    <section id="page-donor" data-page="donor" class="hidden bg-navy-50">
+      <div class="mx-auto max-w-5xl px-4 py-8 sm:px-6">
+        <h1 class="font-heading text-3xl font-extrabold text-navy-900 sm:text-4xl">Blood Donor</h1>
+        <p class="mt-2 text-sm">Register as a donor or search by blood group. The list is saved only in this browser. Eligibility must be confirmed by the blood bank.</p>
+<form id="donorForm" class="mt-6 rounded-3xl bg-white p-5 shadow-card sm:p-8" autocomplete="off"><div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3"><div><label for="dName" class="field-label">Name *</label><input id="dName" type="text" class="field" required></div><div><label for="dAge" class="field-label">Age (18 to 65) *</label><input id="dAge" type="number" class="field" min="18" max="65" required></div><div><label for="dGroup" class="field-label">Blood group</label><select id="dGroup" class="field"><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option><option>O+</option><option>O-</option></select></div><div><label for="dPhone" class="field-label">Mobile number *</label><input id="dPhone" type="tel" class="field" pattern="[0-9]{10}" required></div><div><label for="dCity" class="field-label">Town or area *</label><input id="dCity" type="text" class="field" required></div></div><button type="submit" class="btn-primary mt-6">Register donor</button></form><div class="mt-6"><div><label for="dSearch" class="field-label">Find blood group</label><select id="dSearch" class="field"><option>All</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option><option>O+</option><option>O-</option></select></div><div id="donorList" class="mt-4 grid gap-3 sm:grid-cols-2"></div></div>
+      </div>
+    </section>
+
+    <section id="page-attender" data-page="attender" class="hidden bg-navy-50">
+      <div class="mx-auto max-w-5xl px-4 py-8 sm:px-6">
+        <h1 class="font-heading text-3xl font-extrabold text-navy-900 sm:text-4xl">Patient Attender</h1>
+        <p class="mt-2 text-sm">Assign an attender so every patient always has someone responsible. Add one for each shift. Saved only in this browser.</p>
+<form id="attForm" class="mt-6 rounded-3xl bg-white p-5 shadow-card sm:p-8" autocomplete="off"><div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3"><div><label for="aPatient" class="field-label">Patient name *</label><input id="aPatient" type="text" class="field" required></div><div><label for="aRoom" class="field-label">Room or bed *</label><input id="aRoom" type="text" class="field" required></div><div><label for="aName" class="field-label">Attender name *</label><input id="aName" type="text" class="field" required></div><div><label for="aPhone" class="field-label">Attender mobile *</label><input id="aPhone" type="tel" class="field" pattern="[0-9]{10}" required></div><div><label for="aShift" class="field-label">Shift</label><select id="aShift" class="field"><option>Morning (6 am - 2 pm)</option><option>Evening (2 pm - 10 pm)</option><option>Night (10 pm - 6 am)</option></select></div></div><button type="submit" class="btn-primary mt-6">Assign attender</button></form><div id="attList" class="mt-6 grid gap-3"></div>
+      </div>
+    </section>
+
+    <section id="page-ambulance" data-page="ambulance" class="hidden bg-navy-50">
+      <div class="mx-auto max-w-5xl px-4 py-8 sm:px-6">
+        <h1 class="font-heading text-3xl font-extrabold text-navy-900 sm:text-4xl">Patient in Ambulance</h1>
+        <p class="mt-2 text-sm">Ambulance staff: fill this in when the patient boards. The red alert appears on hospital screens open in this same browser. To reach another device, also send the WhatsApp message and call.</p>
+<form id="ambForm" class="mt-6 rounded-3xl bg-white p-5 shadow-card sm:p-8" autocomplete="off"><div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3"><div><label for="mName" class="field-label">Patient name or "Unknown" *</label><input id="mName" type="text" class="field" required></div><div><label for="mType" class="field-label">Emergency</label><select id="mType" class="field"><option>Accident or injury</option><option>Chest pain</option><option>Breathing difficulty</option><option>Pregnancy related</option><option>Unconscious</option><option>Other</option></select></div><div><label for="mSeverity" class="field-label">Condition</label><select id="mSeverity" class="field"><option>Critical</option><option>Serious</option><option>Stable</option></select></div><div><label for="mFrom" class="field-label">Pickup location *</label><input id="mFrom" type="text" class="field" required></div><div><label for="mEta" class="field-label">Minutes to reach *</label><input id="mEta" type="number" class="field" min="1" max="300" required></div><div><label for="mVehicle" class="field-label">Ambulance number</label><input id="mVehicle" type="text" class="field" ></div></div><button type="submit" class="btn-primary mt-6">🚑 Patient boarded: alert hospital</button></form><p class="mt-4 flex flex-wrap gap-3"><a id="ambWhats" class="btn hidden bg-green-700 text-white" target="_blank" rel="noopener">Send on WhatsApp</a><a href="tel:+916380995380" class="btn-primary">Call hospital</a></p><div id="ambList" class="mt-6 grid gap-3"></div>
+      </div>
+    </section>
+
+    <section id="page-cctv" data-page="cctv" class="hidden bg-navy-950 text-white">
+      <div class="mx-auto max-w-7xl px-4 py-10 sm:px-6">
+        <div class="flex flex-col justify-between gap-4 md:flex-row md:items-end">
+          <div>
+            <h1 class="font-heading text-3xl font-extrabold sm:text-4xl">CCTV Live View · 24/7</h1>
+            <p class="mt-2 text-sm text-navy-200">For authorised staff only. Keep this page open for continuous viewing.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-3">
+            <p id="cctvClock" class="rounded-xl bg-white/10 px-4 py-3 text-sm font-semibold tabular-nums"></p>
+            <button id="cctvFullscreen" type="button" class="btn-light">Full screen wall</button>
+          </div>
+        </div>
+
+        <div id="cctvWall" class="mt-6 bg-navy-950">
+          <div id="cctvGrid" class="grid gap-4 sm:grid-cols-2 xl:grid-cols-3"></div>
+        </div>
+
+        <details class="mt-8 rounded-2xl bg-white p-5 text-slate-700 sm:p-6">
+          <summary class="cursor-pointer font-heading text-lg font-bold text-navy-900">Camera setup</summary>
+          <p class="mt-3 text-sm">Cameras without a stream show an animated demo. Paste the web stream address of each camera from your NVR or streaming server. Raw <strong>rtsp://</strong> addresses do not play in a browser; convert them to HLS first (for example with MediaMTX or go2rtc). Addresses are saved only in this browser. Do not include passwords in them.</p>
+          <form id="cameraForm" class="mt-5 grid gap-4 md:grid-cols-4">
+            <div>
+              <label for="cameraSlot" class="field-label">Camera</label>
+              <select id="cameraSlot" class="field"></select>
+            </div>
+            <div>
+              <label for="cameraName" class="field-label">Name</label>
+              <input id="cameraName" type="text" maxlength="40" class="field" required>
+            </div>
+            <div class="md:col-span-2">
+              <label for="cameraUrl" class="field-label">Stream address</label>
+              <input id="cameraUrl" type="text" class="field" placeholder="https://your-server/camera1/index.m3u8">
+            </div>
+            <div>
+              <label for="cameraType" class="field-label">Stream type</label>
+              <select id="cameraType" class="field">
+                <option value="hls">HLS (.m3u8)</option>
+                <option value="mjpeg">MJPEG</option>
+                <option value="video">Video file (testing)</option>
+                <option value="embed">Embedded player page</option>
+              </select>
+            </div>
+            <div class="flex flex-wrap items-end gap-3 md:col-span-3">
+              <button type="submit" class="btn-primary">Save camera</button>
+              <button id="cameraRemove" type="button" class="btn border border-navy-200 text-navy-900 hover:bg-navy-50">Clear stream</button>
+              <button id="webcamTest" type="button" class="btn border border-navy-200 text-navy-900 hover:bg-navy-50">Test with this device's camera</button>
+            </div>
+          </form>
+          <p id="cameraNotice" class="mt-4 text-sm font-semibold text-navy-700" role="status"></p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-navy-950 text-navy-100">
+    <div class="mx-auto grid max-w-7xl gap-8 px-4 py-10 sm:px-6 md:grid-cols-3">
+      <div>
+        <p class="font-heading text-lg font-bold text-white">Love With Care Hospital</p>
+        <p class="mt-2 text-sm">Coordinated care and well-run hospital operations.</p>
+      </div>
+      <div class="text-sm">
+        <p class="font-semibold text-white">Quick links</p>
+        <div class="mt-2 flex flex-col gap-1">
+          <a href="#home" class="hover:text-white">Home</a>
+          <a href="#catalog" class="hover:text-white">Catalog</a>
+          <a href="#booking" class="hover:text-white">Book / Contact</a>
+          <a href="#about" class="hover:text-white">About</a>
+          <a href="#doctors" class="hover:text-white">Doctors</a>
+          <a href="#record" class="hover:text-white">Patient Record (staff)</a>
+          <a href="#cctv" class="hover:text-white">CCTV (staff)</a>
+        </div>
+      </div>
+      <div class="text-sm">
+        <p class="font-semibold text-white">Contact</p>
+        <p class="mt-2"><a href="tel:+916380995380" class="hover:text-white">+91 63809 95380</a></p>
+        <p><a href="https://wa.me/916380995380" target="_blank" rel="noopener" class="hover:text-white">Chat on WhatsApp</a></p>
+        <p>Ambulance: <a href="tel:108" class="font-bold text-white">108</a></p>
+      </div>
+    </div>
+    <p class="border-t border-white/10 px-4 py-4 text-center text-xs">© <span id="year"></span> Love With Care Hospital. Information on this site does not replace professional medical advice.</p>
+  </footer>
+
+  <div id="printArea"></div>
+
+  <script>
+    const WHATSAPP_NUMBER = '916380995380';
+
+    const CATEGORIES = [
+      'Demographics', 'Services', 'Resources', 'Socio-cultural Factors', 'Patient Segments',
+      'Referral Networks', 'Specialty Audiences', 'Self Management', 'Bed & Room Management',
+      'Medicine & Equipment Management', 'Infrastructure', 'Hospital Efficiency',
+      'Hospital Growth Tracker', 'Staff Entry & Exit Time', 'Emergency Alert',
+      'Profit or Loss', 'Medicine Availability'
+    ];
+
+    const photo = id => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=700&q=75`;
+
+    const catalogItems = [
+      { id: 1, name: 'Community Age Profile', category: 'Demographics', detail: 'Children, adults and seniors', image: photo('1529156069898-49953e39b3ac'), description: 'Age, gender and locality insights that help plan clinics and outreach camps.' },
+      { id: 2, name: 'Catchment Area Health Survey', category: 'Demographics', detail: 'Quarterly review', image: photo('1521737604893-d14cc237f11d'), description: 'Understand common health needs across nearby towns and villages.' },
+      { id: 3, name: 'General Physician Consultation', category: 'Services', detail: 'From ₹400 (sample)', image: photo('1576091160399-112ba8d25d1d'), description: 'Assessment, diagnosis and treatment planning for everyday health concerns.' },
+      { id: 4, name: 'Full Body Health Check', category: 'Services', detail: 'From ₹1,999 (sample)', image: photo('1505751172876-fa1923c5c528'), description: 'Blood tests, vital checks and a doctor review in a single visit.' },
+      { id: 5, name: 'Emergency and Trauma Care', category: 'Services', detail: 'Open 24 × 7', image: photo('1551076805-e1869033e561'), description: 'Rapid triage and stabilisation by an emergency care team.' },
+      { id: 6, name: 'Patient Education Library', category: 'Resources', detail: 'Free guides', image: photo('1450101499163-c8848c66ca85'), description: 'Simple leaflets on conditions, procedures, diet and recovery.' },
+      { id: 7, name: 'Insurance Help Desk', category: 'Resources', detail: 'Claim guidance', image: photo('1554224155-6726b3ff858f'), description: 'Support with pre-authorisation, documents and government health schemes.' },
+      { id: 8, name: 'Language and Interpreter Support', category: 'Socio-cultural Factors', detail: 'Tamil, English and more on request', image: photo('1576091160550-2173dba999ef'), description: 'Clear conversations in the language a patient is most comfortable with.' },
+      { id: 9, name: 'Cultural and Dietary Preferences', category: 'Socio-cultural Factors', detail: 'Recorded at admission', image: photo('1512621776951-a57141f2eefd'), description: 'Meal, faith, family and privacy preferences included in the care plan.' },
+      { id: 10, name: 'Senior Citizen Care', category: 'Patient Segments', detail: 'Priority queue', image: photo('1581579438747-1dc8d17bbce4'), description: 'Mobility help, medicine reviews and coordinated follow-up for older adults.' },
+      { id: 11, name: 'Mother and Child Care', category: 'Patient Segments', detail: 'Antenatal to paediatric', image: photo('1555252333-9f8e92e65df9'), description: 'Pregnancy visits, vaccinations and growth monitoring.' },
+      { id: 12, name: 'Clinic and GP Referral Desk', category: 'Referral Networks', detail: 'Coordinator follow-up', image: photo('1579684385127-1ef15d508118'), description: 'Send referrals, share summaries and receive updates on admission and discharge.' },
+      { id: 13, name: 'Inter-hospital Transfer', category: 'Referral Networks', detail: 'Subject to bed availability', image: photo('1587745416684-47953f16f02f'), description: 'Coordinated transfer between facilities with clinical handover.' },
+      { id: 14, name: 'Corporate Health Programmes', category: 'Specialty Audiences', detail: 'Custom packages', image: photo('1551190822-a9333d879b1f'), description: 'Workplace screening, vaccination drives and wellness sessions.' },
+      { id: 15, name: 'School and Sports Health', category: 'Specialty Audiences', detail: 'Camp bookings', image: photo('1461896836934-ffe607ba8211'), description: 'Health camps, fitness screening and injury prevention for students and athletes.' },
+      { id: 16, name: 'Diabetes Self-Management', category: 'Self Management', detail: 'Group and one-to-one', image: photo('1593491034932-844ab981ed7c'), description: 'Learn glucose monitoring, food planning, foot care and medicine routines.' },
+      { id: 17, name: 'Heart Health Coaching', category: 'Self Management', detail: 'Monthly follow-up', image: photo('1628348068343-c6a848d2b6dd'), description: 'Blood pressure tracking, activity guidance and warning-sign education.' },
+      { id: 18, name: 'General Ward Bed', category: 'Bed & Room Management', detail: 'Sample: 18 of 60 free', image: photo('1519494026892-80bbd2d6fd0d'), description: 'Request a bed and receive confirmation from the admission desk.' },
+      { id: 19, name: 'Private Room and ICU', category: 'Bed & Room Management', detail: 'Sample: 4 rooms, 2 ICU beds', image: photo('1516549655169-df83a0774514'), description: 'Private rooms and critical care beds allotted by clinical need.' },
+      { id: 20, name: 'Medicine Stock Control', category: 'Medicine & Equipment Management', detail: 'Staff request', image: photo('1587854692152-cbe660dbde88'), description: 'Report low stock, expiry dates and reorder requirements.' },
+      { id: 21, name: 'Equipment Maintenance', category: 'Medicine & Equipment Management', detail: 'Service log', image: photo('1516549655169-df83a0774514'), description: 'Raise calibration, repair and replacement requests for medical devices.' },
+      { id: 22, name: 'Facility and Utilities', category: 'Infrastructure', detail: 'Power, water, oxygen', image: photo('1538108149393-fbbd81895907'), description: 'Report and track building, utility, lift and medical gas issues.' },
+      { id: 23, name: 'Operation Theatres and Labs', category: 'Infrastructure', detail: 'Capacity planning', image: photo('1551601651-2a8555f1a136'), description: 'Coordinate theatre, laboratory and imaging space.' },
+      { id: 24, name: 'Waiting Time Review', category: 'Hospital Efficiency', detail: 'Sample average: 18 min', image: photo('1504439468489-c8920d796a29'), description: 'Measure outpatient waiting, discharge turnaround and bed use.' },
+      { id: 25, name: 'Growth Dashboard Review', category: 'Hospital Growth Tracker', detail: 'Sample: +12% yearly visits', image: photo('1551288049-bebda4e38f71'), description: 'Follow patient visits, new services and referral growth over time.' },
+      { id: 26, name: 'Staff Attendance Log', category: 'Staff Entry & Exit Time', detail: 'Authorised staff only', image: photo('1584515933487-779824d29309'), description: 'Submit shift entry and exit times with total hours calculated.' },
+      { id: 27, name: 'Emergency Alert Request', category: 'Emergency Alert', detail: 'Also call 108', image: photo('1587745416684-47953f16f02f'), description: 'Alert the hospital desk with location, type of emergency and urgency.' },
+      { id: 28, name: 'Profit and Loss Report', category: 'Profit or Loss', detail: 'Authorised staff only', image: photo('1554224155-6726b3ff858f'), description: 'Submit revenue and expenses for a month and see the net result instantly.' },
+      { id: 29, name: 'Pharmacy Availability Check', category: 'Medicine Availability', detail: 'Reply from pharmacy', image: photo('1584308666744-24d5c474f2ae'), description: 'Ask whether a prescribed medicine and quantity are in stock.' }
+    ];
+
+    const field = (id, label, type, extra = {}) => ({ id, label, type, required: true, ...extra });
+    const select = (id, label, options) => field(id, label, 'select', { options });
+
+    const categoryFields = {
+      'Demographics': [field('locality', 'Locality or area', 'text'), select('ageGroup', 'Age group', ['0 to 17', '18 to 39', '40 to 59', '60 and above', 'All ages'])],
+      'Services': [field('patientAge', 'Patient age', 'number', { min: 0, max: 120 }), select('visitType', 'Visit type', ['First visit', 'Follow-up'])],
+      'Resources': [select('delivery', 'How should we share it?', ['WhatsApp', 'Email', 'Collect at hospital'])],
+      'Socio-cultural Factors': [field('language', 'Preferred language', 'text'), field('preference', 'Cultural, dietary or access need', 'text')],
+      'Patient Segments': [field('patientAge', 'Patient age', 'number', { min: 0, max: 120 }), select('visitType', 'Visit type', ['First visit', 'Follow-up'])],
+      'Referral Networks': [field('referrer', 'Referring doctor or facility', 'text'), field('patientInitials', 'Patient initials', 'text'), select('priority', 'Referral priority', ['Routine', 'Soon', 'Urgent'])],
+      'Specialty Audiences': [field('organisation', 'Organisation name', 'text'), field('participants', 'Expected participants', 'number', { min: 1 })],
+      'Self Management': [select('format', 'Preferred format', ['One-to-one', 'Group session', 'Online'])],
+      'Bed & Room Management': [select('roomType', 'Room type', ['General ward', 'Semi-private', 'Private room', 'ICU']), field('stayDays', 'Expected stay in days', 'number', { min: 1, max: 365 })],
+      'Medicine & Equipment Management': [field('itemName', 'Medicine or equipment name', 'text'), field('quantity', 'Quantity', 'number', { min: 1 }), select('action', 'Action needed', ['Restock', 'Repair', 'Replace', 'Expiry check'])],
+      'Infrastructure': [field('location', 'Block, floor or room', 'text'), select('priority', 'Priority', ['Low', 'Medium', 'High'])],
+      'Hospital Efficiency': [field('department', 'Department', 'text'), field('period', 'Review month', 'month')],
+      'Hospital Growth Tracker': [field('period', 'Reporting month', 'month'), field('patientVisits', 'Patient visits', 'number', { min: 0 })],
+      'Staff Entry & Exit Time': [field('staffId', 'Staff ID', 'text'), field('shiftDate', 'Shift date', 'date'), field('entryTime', 'Entry time', 'time'), field('exitTime', 'Exit time (add when shift ends)', 'time', { required: false })],
+      'Emergency Alert': [field('location', 'Current location with landmark', 'text'), select('emergencyType', 'Type of emergency', ['Accident or injury', 'Chest pain', 'Breathing difficulty', 'Pregnancy related', 'Other']), select('priority', 'Urgency', ['Critical', 'High', 'Moderate'])],
+      'Profit or Loss': [field('period', 'Reporting month', 'month'), field('revenue', 'Revenue (₹)', 'number', { min: 0, step: '0.01' }), field('expenses', 'Expenses (₹)', 'number', { min: 0, step: '0.01' })],
+      'Medicine Availability': [field('medicineName', 'Medicine name and strength', 'text'), field('quantity', 'Quantity needed', 'number', { min: 1 })]
+    };
+
+    const NO_SCHEDULE = ['Emergency Alert', 'Staff Entry & Exit Time', 'Profit or Loss', 'Hospital Growth Tracker', 'Hospital Efficiency'];
+
+    const highlights = [
+      { icon: '🩺', title: 'Patient Services', text: 'Consultations, health checks and emergency care.', category: 'Services' },
+      { icon: '🛏️', title: 'Beds and Rooms', text: 'Request ward, private room or ICU availability.', category: 'Bed & Room Management' },
+      { icon: '💊', title: 'Medicine Availability', text: 'Check with the pharmacy before you travel.', category: 'Medicine Availability' },
+      { icon: '📈', title: 'Hospital Operations', text: 'Efficiency, growth and performance reviews.', category: 'Hospital Efficiency' }
+    ];
+
+    const stats = [
+      { value: 120, suffix: '+', label: 'Beds' },
+      { value: 45, suffix: '+', label: 'Doctors and specialists' },
+      { value: 25000, suffix: '+', label: 'Patient visits a year' },
+      { value: 60, suffix: '+', label: 'Referral partners' },
+      { value: 18, suffix: ' min', label: 'Average waiting time' },
+      { value: 96, suffix: '%', label: 'Medicine availability' },
+      { value: 12, suffix: '%', label: 'Yearly growth in visits' },
+      { value: 24, suffix: '/7', label: 'Emergency desk' }
+    ];
+
+    const efficiency = [
+      { label: 'Bed occupancy', value: 78 },
+      { label: 'On-time discharge', value: 84 },
+      { label: 'Equipment uptime', value: 93 },
+      { label: 'Staff on-time entry', value: 89 }
+    ];
+
+    const $ = id => document.getElementById(id);
+    const PAGES = ['home', 'catalog', 'booking', 'about', 'doctors', 'record', 'cctv', 'health', 'report', 'donor', 'attender', 'ambulance'];
+    let activeCategory = 'All';
+    let counterFrame = null;
+
+    function showPage(page) {
+      const target = PAGES.includes(page) ? page : 'home';
+      const view = PROTECTED_PAGES.includes(target) && !staffName ? 'login' : target;
+      $('staffBar').classList.toggle('hidden', !(staffName && PROTECTED_PAGES.includes(view)));
+      $('staffDisplay').textContent = staffName;
+      document.querySelectorAll('[data-page]').forEach(section => {
+        const isActive = section.dataset.page === view;
+        section.classList.toggle('hidden', !isActive);
+        section.classList.toggle('page-enter', isActive);
+      });
+      document.querySelectorAll('[data-nav]').forEach(link => {
+        const isActive = link.dataset.nav === target;
+        link.classList.toggle('bg-navy-100', isActive);
+        if (isActive) link.setAttribute('aria-current', 'page');
+        else link.removeAttribute('aria-current');
+      });
+      closeMenu();
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      if (target === 'about') animateCounters();
+      if (view === 'cctv') startCctv();
+      else stopCctv();
+    }
+
+    function goTo(page) {
+      if (location.hash === '#' + page) showPage(page);
+      else location.hash = page;
+    }
+
+    function closeMenu() {
+      $('mobileMenu').classList.add('hidden');
+      $('menuButton').setAttribute('aria-expanded', 'false');
+    }
+
+    function renderHighlights() {
+      $('highlightGrid').innerHTML = highlights.map(h => `
+        <button type="button" data-view-category="${h.category}" class="rounded-2xl border border-navy-100 bg-white p-6 text-left shadow-card transition hover:-translate-y-1 hover:border-navy-400">
+          <span class="grid h-12 w-12 place-items-center rounded-xl bg-navy-50 text-2xl" aria-hidden="true">${h.icon}</span>
+          <span class="mt-4 block font-heading text-lg font-bold text-navy-900">${h.title}</span>
+          <span class="mt-2 block text-sm">${h.text}</span>
+          <span class="mt-4 block text-sm font-semibold text-navy-600">View options →</span>
+        </button>`).join('');
+    }
+
+    function renderTabs() {
+      $('filterTabs').innerHTML = ['All', ...CATEGORIES].map(category => {
+        const isActive = category === activeCategory;
+        const style = isActive ? 'bg-navy-900 text-white border-navy-900' : 'bg-white text-navy-900 border-navy-200 hover:bg-navy-50';
+        return `<button type="button" data-filter="${category}" aria-pressed="${isActive}" class="shrink-0 whitespace-nowrap rounded-full border px-4 py-2 text-sm font-semibold transition ${style}">${category}</button>`;
+      }).join('');
+    }
+
+    function renderCatalog() {
+      const query = $('catalogSearch').value.trim().toLowerCase();
+      const items = catalogItems.filter(item =>
+        (activeCategory === 'All' || item.category === activeCategory) &&
+        `${item.name} ${item.category} ${item.description} ${item.detail}`.toLowerCase().includes(query)
+      );
+      $('catalogGrid').innerHTML = items.map(item => `
+        <article class="flex flex-col overflow-hidden rounded-2xl border border-navy-100 bg-white shadow-card transition hover:-translate-y-1">
+          <img src="${item.image}" alt="${item.name}" loading="lazy" class="h-44 w-full bg-navy-50 object-cover" onerror="imageFallback(this)">
+          <div class="flex flex-1 flex-col p-5">
+            <span class="self-start rounded-full bg-navy-100 px-3 py-1 text-xs font-semibold text-navy-800">${item.category}</span>
+            <h2 class="mt-3 font-heading text-lg font-bold text-navy-900">${item.name}</h2>
+            <p class="mt-1 text-sm font-semibold text-navy-600">${item.detail}</p>
+            <p class="mb-5 mt-2 text-sm">${item.description}</p>
+            <button type="button" data-enquire-item="${item.id}" class="btn-primary mt-auto">Enquire now</button>
+          </div>
+        </article>`).join('');
+      $('resultCount').textContent = `Showing ${items.length} of ${catalogItems.length} items`;
+      $('emptyState').classList.toggle('hidden', items.length > 0);
+    }
+
+    function setFilter(category) {
+      activeCategory = category;
+      renderTabs();
+      renderCatalog();
+    }
+
+    function populateCategories() {
+      $('categorySelect').innerHTML = '<option value="">Select a category</option>' +
+        CATEGORIES.map(c => `<option value="${c}">${c}</option>`).join('');
+    }
+
+    function populateItems(category, selectedId = '') {
+      const items = catalogItems.filter(item => item.category === category);
+      $('itemSelect').innerHTML = `<option value="">${category ? 'Select a service or item' : 'Choose a category first'}</option>` +
+        items.map(item => `<option value="${item.id}">${item.name}</option>`).join('');
+      $('itemSelect').disabled = items.length === 0;
+      if (selectedId) $('itemSelect').value = String(selectedId);
+      else if (items.length === 1) $('itemSelect').value = String(items[0].id);
+      updateItemDetail();
+    }
+
+    function updateItemDetail() {
+      const item = catalogItems.find(i => String(i.id) === $('itemSelect').value);
+      $('itemDetail').textContent = item ? item.detail : '';
+    }
+
+    function todayString() {
+      const now = new Date();
+      return new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+    }
+
+    function renderDynamicFields(category) {
+      $('dynamicFields').innerHTML = (categoryFields[category] || []).map(f => {
+        const required = f.required ? 'required' : '';
+        const attributes = ['min', 'max', 'step'].filter(k => f[k] !== undefined).map(k => `${k}="${f[k]}"`).join(' ');
+        const control = f.type === 'select'
+          ? `<select id="dyn-${f.id}" class="field" ${required}><option value="">Select one</option>${f.options.map(o => `<option>${o}</option>`).join('')}</select>`
+          : `<input id="dyn-${f.id}" type="${f.type}" class="field" ${attributes} ${required}>`;
+        return `<div><label for="dyn-${f.id}" class="field-label">${f.label}${f.required ? ' *' : ''}</label>${control}</div>`;
+      }).join('');
+
+      const needsSchedule = !NO_SCHEDULE.includes(category);
+      $('scheduleFields').classList.toggle('hidden', !needsSchedule);
+      ['preferredDate', 'preferredTime'].forEach(id => {
+        $(id).required = needsSchedule;
+        $(id).disabled = !needsSchedule;
+      });
+      const shiftDate = $('dyn-shiftDate');
+      if (shiftDate) {
+        shiftDate.max = todayString();
+        shiftDate.value = todayString();
+      }
+      updateCalculation();
+    }
+
+    function getCalculation() {
+      const category = $('categorySelect').value;
+      if (category === 'Profit or Loss') {
+        const revenue = $('dyn-revenue').value;
+        const expenses = $('dyn-expenses').value;
+        if (revenue === '' || expenses === '') return '';
+        const net = Number(revenue) - Number(expenses);
+        const amount = '₹' + Math.abs(net).toLocaleString('en-IN', { maximumFractionDigits: 2 });
+        if (net === 0) return 'Result: Break-even';
+        return `Result: ${net > 0 ? 'Profit' : 'Loss'} of ${amount}`;
+      }
+      if (category === 'Staff Entry & Exit Time') {
+        const entry = $('dyn-entryTime').value;
+        const exit = $('dyn-exitTime').value;
+        if (!entry || !exit) return '';
+        const toMinutes = time => time.split(':').reduce((h, m) => Number(h) * 60 + Number(m));
+        let minutes = toMinutes(exit) - toMinutes(entry);
+        const overnight = minutes < 0;
+        if (overnight) minutes += 1440;
+        return `Total duty time: ${Math.floor(minutes / 60)} h ${minutes % 60} min${overnight ? ' (ends next day)' : ''}`;
+      }
+      return '';
+    }
+
+    function updateCalculation() {
+      const text = getCalculation();
+      $('calculation').textContent = text;
+      $('calculation').classList.toggle('hidden', !text);
+    }
+
+    function openEnquiry(category, itemId = '') {
+      $('categorySelect').value = category;
+      populateItems(category, itemId);
+      renderDynamicFields(category);
+      hideFormMessages();
+      goTo('booking');
+    }
+
+    function hideFormMessages() {
+      $('formError').classList.add('hidden');
+      $('formSuccess').classList.add('hidden');
+    }
+
+    function showError(message, element) {
+      $('formError').textContent = message;
+      $('formError').classList.remove('hidden');
+      element.focus();
+    }
+
+    function handleSubmit(event) {
+      event.preventDefault();
+      hideFormMessages();
+
+      const textInputs = [...$('bookingForm').querySelectorAll('input[type="text"][required], #fullName')];
+      const blank = textInputs.find(input => !input.value.trim());
+      if (blank) return showError('Please fill in all required fields. Spaces alone are not accepted.', blank);
+
+      const phone = $('phone').value.trim();
+      const digits = phone.replace(/\D/g, '');
+      if (!/^\+?[\d\s-]+$/.test(phone) || digits.length < 10 || digits.length > 13) {
+        return showError('Please enter a valid mobile number with at least 10 digits.', $('phone'));
+      }
+
+      const category = $('categorySelect').value;
+      const item = catalogItems.find(i => String(i.id) === $('itemSelect').value);
+      if (!NO_SCHEDULE.includes(category) && $('preferredDate').value < todayString()) {
+        return showError('Please choose today or a future date.', $('preferredDate'));
+      }
+
+      const lines = [
+        category === 'Emergency Alert' ? '*EMERGENCY ALERT - Love With Care Hospital*' : '*New Request - Love With Care Hospital*',
+        '',
+        `Name: ${$('fullName').value.trim()}`,
+        `Mobile: ${phone}`,
+        `Email: ${$('email').value.trim()}`,
+        `Requester: ${$('requesterType').value}`,
+        `Category: ${category}`,
+        `Service or item: ${item.name}`
+      ].filter(line => line !== 'Email: ');
+
+      (categoryFields[category] || []).forEach(f => {
+        const value = $('dyn-' + f.id).value.trim();
+        if (value) lines.push(`${f.label.replace(' (add when shift ends)', '')}: ${value}`);
+      });
+      const calculation = getCalculation();
+      if (calculation) lines.push(calculation);
+      if (!NO_SCHEDULE.includes(category)) {
+        lines.push(`Preferred date: ${$('preferredDate').value}`, `Preferred time: ${$('preferredTime').value}`);
+      }
+      const message = $('message').value.trim();
+      if (message) lines.push(`Message: ${message}`);
+
+      const query = new URLSearchParams({ text: lines.join('\n') }).toString();
+      const url = `https://wa.me/${WHATSAPP_NUMBER}?${query}`;
+      $('whatsappLink').href = url;
+      $('formSuccess').classList.remove('hidden');
+      const popup = window.open(url, '_blank');
+      if (popup) popup.opener = null;
+    }
+
+    function renderStats() {
+      $('statsGrid').innerHTML = stats.map(s => `
+        <div class="rounded-2xl border border-white/15 bg-white/10 p-5 text-center sm:p-6">
+          <p class="font-heading text-2xl font-extrabold sm:text-4xl"><span data-count="${s.value}">0</span>${s.suffix}</p>
+          <p class="mt-2 text-sm text-navy-100">${s.label}</p>
+        </div>`).join('');
+    }
+
+    function renderEfficiency() {
+      $('efficiencyBars').innerHTML = efficiency.map(e => `
+        <div>
+          <div class="mb-2 flex justify-between text-sm font-semibold text-navy-900"><span>${e.label}</span><span>${e.value}%</span></div>
+          <div class="h-3 overflow-hidden rounded-full bg-navy-100" role="progressbar" aria-label="${e.label}" aria-valuenow="${e.value}" aria-valuemin="0" aria-valuemax="100">
+            <div class="h-full rounded-full bg-navy-700" style="width: ${e.value}%"></div>
+          </div>
+        </div>`).join('');
+    }
+
+    function animateCounters() {
+      cancelAnimationFrame(counterFrame);
+      const counters = document.querySelectorAll('[data-count]');
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const start = performance.now();
+      const step = now => {
+        const progress = reduced ? 1 : Math.min(Math.max((now - start) / 1400, 0), 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        counters.forEach(counter => {
+          counter.textContent = Math.round(Number(counter.dataset.count) * eased).toLocaleString('en-IN');
+        });
+        if (progress < 1) counterFrame = requestAnimationFrame(step);
+      };
+      counterFrame = requestAnimationFrame(step);
+    }
+
+    const CAMERA_KEY = 'sapphirecare-cameras';
+    const HLS_SRC = 'https://cdnjs.cloudflare.com/ajax/libs/hls.js/1.5.15/hls.min.js';
+    const DEFAULT_CAMERAS = ['Main Entrance', 'Emergency Entrance', 'Reception', 'Pharmacy', 'Ward Corridor', 'Parking']
+      .map(name => ({ name, url: '', type: 'hls' }));
+    let cameras = loadCameras();
+    let cameraCleanups = [];
+    let cctvTimer = null;
+    let webcamStream = null;
+    let wakeLock = null;
+    let hlsLoading = null;
+
+    function loadCameras() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(CAMERA_KEY)) || [];
+        return DEFAULT_CAMERAS.map((camera, i) => ({ ...camera, ...saved[i] }));
+      } catch (error) {
+        return DEFAULT_CAMERAS.map(camera => ({ ...camera }));
+      }
+    }
+
+    function saveCameras() {
+      try {
+        localStorage.setItem(CAMERA_KEY, JSON.stringify(cameras));
+        return true;
+      } catch (error) {
+        return false;
+      }
+    }
+
+    function loadHls() {
+      if (window.Hls) return Promise.resolve();
+      if (!hlsLoading) {
+        hlsLoading = new Promise((resolve, reject) => {
+          const script = document.createElement('script');
+          script.src = HLS_SRC;
+          script.onload = resolve;
+          script.onerror = () => { hlsLoading = null; script.remove(); reject(); };
+          document.head.appendChild(script);
+        });
+      }
+      return hlsLoading;
+    }
+
+    function element(tag, className, text = '') {
+      const node = document.createElement(tag);
+      node.className = className;
+      node.textContent = text;
+      return node;
+    }
+
+    // Plays one camera inside its tile and reconnects automatically after a failure.
+    function playCamera(camera, screen, setStatus) {
+      let stopped = false;
+      let hls = null;
+      let retryTimer = null;
+      let watchdog = null;
+
+      const release = () => {
+        clearTimeout(retryTimer);
+        clearInterval(watchdog);
+        if (hls) { hls.destroy(); hls = null; }
+        screen.querySelectorAll('video, img, iframe').forEach(media => {
+          media.onerror = media.onload = media.onplaying = null;
+          media.removeAttribute('src');
+          if (media.tagName === 'VIDEO') media.load();
+        });
+        screen.replaceChildren();
+      };
+
+      const retry = () => {
+        if (stopped) return;
+        release();
+        setStatus('Reconnecting', 'bg-amber-500');
+        screen.appendChild(element('p', 'text-sm text-navy-200', 'Signal lost. Retrying in 5 seconds…'));
+        retryTimer = setTimeout(start, 5000);
+      };
+
+      const start = () => {
+        if (stopped) return;
+        release();
+        setStatus('Connecting', 'bg-amber-500');
+        const fill = 'h-full w-full object-contain';
+
+        if (camera.type === 'embed') {
+          const frame = element('iframe', 'h-full w-full border-0');
+          frame.title = camera.name;
+          frame.allow = 'autoplay; fullscreen';
+          frame.src = camera.url;
+          screen.appendChild(frame);
+          setStatus('Embedded', 'bg-slate-500');
+          return;
+        }
+
+        if (camera.type === 'mjpeg') {
+          const image = element('img', fill);
+          image.alt = camera.name + ' live view';
+          image.onload = () => setStatus('Live', 'bg-red-600');
+          image.onerror = retry;
+          image.src = camera.url;
+          screen.appendChild(image);
+          return;
+        }
+
+        const video = element('video', fill);
+        video.muted = true;
+        video.autoplay = true;
+        video.playsInline = true;
+        video.loop = camera.type === 'video';
+        video.onerror = retry;
+        screen.appendChild(video);
+
+        // Show "Live" only while the picture is actually moving.
+        let lastTime = -1;
+        let frozen = 0;
+        watchdog = setInterval(() => {
+          if (video.currentTime !== lastTime) {
+            lastTime = video.currentTime;
+            frozen = 0;
+            if (lastTime > 0) setStatus(camera.type === 'video' ? 'Test video' : 'Live', 'bg-red-600');
+          } else if (++frozen >= 15) {
+            retry();
+          } else if (frozen >= 3) {
+            setStatus('Stalled', 'bg-amber-500');
+            video.play().catch(() => {});
+          }
+        }, 1000);
+
+        if (camera.type === 'video') {
+          video.src = camera.url;
+          return;
+        }
+
+        loadHls().then(() => {
+          if (stopped || !video.isConnected) return;
+          if (window.Hls.isSupported()) {
+            hls = new window.Hls({ liveSyncDurationCount: 3, backBufferLength: 30 });
+            hls.on(window.Hls.Events.ERROR, (event, data) => { if (data.fatal) retry(); });
+            hls.loadSource(camera.url);
+            hls.attachMedia(video);
+          } else {
+            video.src = camera.url;
+          }
+        }).catch(() => {
+          if (!video.isConnected) return;
+          if (video.canPlayType('application/vnd.apple.mpegurl')) video.src = camera.url;
+          else retry();
+        });
+      };
+
+      start();
+      return () => { stopped = true; release(); };
+    }
+
+    function stopCameras() {
+      cameraCleanups.forEach(cleanup => cleanup());
+      cameraCleanups = [];
+      $('cctvGrid').replaceChildren();
+    }
+
+    function renderCameras() {
+      stopCameras();
+      cameras.forEach((camera, index) => {
+        const tile = element('article', 'overflow-hidden rounded-2xl border border-white/15 bg-black');
+        const screen = element('div', 'grid aspect-video place-items-center overflow-hidden text-center');
+        const bar = element('div', 'flex items-center justify-between gap-2 bg-navy-900 px-4 py-2');
+        const badge = element('span', '');
+        const setStatus = (text, colour) => {
+          badge.textContent = text;
+          badge.className = `shrink-0 whitespace-nowrap rounded-full px-2.5 py-0.5 text-xs font-bold ${colour}`;
+        };
+        const left = element('div', 'flex min-w-0 items-center gap-2');
+        left.append(badge, element('h2', 'truncate text-sm font-semibold', `CAM ${index + 1} · ${camera.name}`));
+        const expand = element('button', 'shrink-0 text-xs font-semibold underline', 'Expand');
+        expand.type = 'button';
+        expand.setAttribute('aria-label', `Full screen ${camera.name}`);
+        expand.addEventListener('click', () => toggleFullscreen(tile));
+        bar.append(left, expand);
+        tile.append(screen, bar);
+        $('cctvGrid').appendChild(tile);
+
+        if (index === 0 && webcamStream) {
+          const video = element('video', 'h-full w-full object-contain');
+          video.muted = true;
+          video.autoplay = true;
+          video.playsInline = true;
+          video.srcObject = webcamStream;
+          screen.appendChild(video);
+          video.play().catch(() => {});
+          setStatus('Device test', 'bg-red-600');
+        } else if (camera.url) {
+          cameraCleanups.push(playCamera(camera, screen, setStatus));
+        } else {
+          setStatus('Demo', 'bg-slate-600');
+          cameraCleanups.push(playDemo(index, camera.name, screen));
+        }
+      });
+    }
+
+    function toggleFullscreen(target) {
+      if (document.fullscreenElement) document.exitFullscreen();
+      else if (target.requestFullscreen) target.requestFullscreen().catch(() => {});
+    }
+
+    async function keepAwake() {
+      if (!navigator.wakeLock || document.hidden || !cctvTimer) return;
+      try {
+        const lock = await navigator.wakeLock.request('screen');
+        if (cctvTimer) wakeLock = lock;
+        else lock.release();
+      } catch (error) { /* The browser may refuse, for example on low battery. */ }
+    }
+
+    function stopWebcam() {
+      if (webcamStream) webcamStream.getTracks().forEach(track => track.stop());
+      webcamStream = null;
+      $('webcamTest').textContent = "Test with this device's camera";
+    }
+
+    function startCctv() {
+      if (cctvTimer) return;
+      const tick = () => { $('cctvClock').textContent = new Date().toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'medium' }); };
+      tick();
+      cctvTimer = setInterval(tick, 1000);
+      renderCameras();
+      keepAwake();
+    }
+
+    function stopCctv() {
+      if (!cctvTimer) return;
+      clearInterval(cctvTimer);
+      cctvTimer = null;
+      stopWebcam();
+      stopCameras();
+      if (wakeLock) wakeLock.release().catch(() => {});
+      wakeLock = null;
+    }
+
+    function fillCameraForm() {
+      const camera = cameras[Number($('cameraSlot').value)];
+      $('cameraName').value = camera.name;
+      $('cameraUrl').value = camera.url;
+      $('cameraType').value = camera.type;
+    }
+
+    function storeCamera(message) {
+      const saved = saveCameras();
+      $('cameraSlot').selectedOptions[0].textContent = `CAM ${Number($('cameraSlot').value) + 1}`;
+      renderCameras();
+      $('cameraNotice').textContent = saved ? message : message + ' This browser blocked storage, so it will be lost on reload.';
+    }
+
+    function initCctv() {
+      $('cameraSlot').innerHTML = cameras.map((c, i) => `<option value="${i}">CAM ${i + 1}</option>`).join('');
+      fillCameraForm();
+      $('cameraSlot').addEventListener('change', fillCameraForm);
+      $('cameraForm').addEventListener('submit', event => {
+        event.preventDefault();
+        const name = $('cameraName').value.trim();
+        const url = $('cameraUrl').value.trim();
+        if (!name) return void ($('cameraNotice').textContent = 'Please enter a camera name.');
+        const localVideo = $('cameraType').value === 'video' && /^[\w\-./ ]+\.(mp4|webm)$/i.test(url) && !url.startsWith('//');
+        if (url && !localVideo && !/^https?:\/\//i.test(url)) {
+          return void ($('cameraNotice').textContent = 'The address must start with https:// or http://');
+        }
+        if (url && location.protocol === 'https:' && /^http:/i.test(url)) {
+          return void ($('cameraNotice').textContent = 'This site uses https, so the camera address must use https too.');
+        }
+        cameras[Number($('cameraSlot').value)] = { name, url, type: $('cameraType').value };
+        storeCamera('Camera saved.');
+      });
+      $('cameraRemove').addEventListener('click', () => {
+        cameras[Number($('cameraSlot').value)].url = '';
+        $('cameraUrl').value = '';
+        storeCamera('Stream cleared.');
+      });
+      $('webcamTest').addEventListener('click', async () => {
+        if (webcamStream) {
+          stopWebcam();
+          renderCameras();
+          return;
+        }
+        try {
+          const stream = await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
+          if (!cctvTimer) return stream.getTracks().forEach(track => track.stop());
+          webcamStream = stream;
+          $('webcamTest').textContent = 'Stop device camera test';
+          $('cameraNotice').textContent = 'Showing this device on CAM 1. Nothing is recorded or uploaded.';
+          renderCameras();
+        } catch (error) {
+          $('cameraNotice').textContent = 'Camera not available. Allow camera access and open the site over https or localhost.';
+        }
+      });
+      $('cctvFullscreen').addEventListener('click', () => toggleFullscreen($('cctvWall')));
+      document.addEventListener('visibilitychange', keepAwake);
+    }
+
+    // Sample data: replace with verified doctor details.
+    const doctors = [
+      { image: '1579684385127-1ef15d508118', name: 'Doctor 1 (sample)', speciality: 'General Medicine', qualification: 'MBBS, MD', experience: 12 },
+      { image: '1576091160399-112ba8d25d1d', name: 'Doctor 2 (sample)', speciality: 'Cardiology', qualification: 'MBBS, MD, DM', experience: 15 },
+      { image: '1581579438747-1dc8d17bbce4', name: 'Doctor 3 (sample)', speciality: 'Obstetrics and Gynaecology', qualification: 'MBBS, MS', experience: 10 },
+      { image: '1584515933487-779824d29309', name: 'Doctor 4 (sample)', speciality: 'Paediatrics', qualification: 'MBBS, DCH', experience: 8 }
+    ];
+
+    function renderDoctors() {
+      $('doctorGrid').innerHTML = doctors.map(d => `
+        <article class="rounded-2xl border border-navy-100 bg-white p-6 shadow-card">
+          <img src="${photo(d.image)}" alt="Illustrative doctor photo" class="h-48 w-full rounded-xl bg-navy-50 object-cover" onerror="imageFallback(this)">
+          <h2 class="mt-4 font-heading text-lg font-bold text-navy-900">${d.name}</h2>
+          <p class="mt-1 text-sm font-semibold text-navy-600">${d.speciality}</p>
+          <p class="mt-1 text-sm">${d.qualification}</p>
+          <p class="mt-4 rounded-xl bg-navy-900 px-4 py-3 text-center text-sm font-semibold text-white">${d.experience} years of experience</p>
+        </article>`).join('');
+    }
+
+    const FOOD_OPTIONS = ['Before food', 'After food', 'With food', 'Any time'];
+    const DOSE_TIMES = ['Morning', 'Afternoon', 'Night'];
+    let medicineCount = 0;
+
+    function addMedicineRow() {
+      const n = ++medicineCount;
+      const row = element('fieldset', 'medicine-row grid gap-4 rounded-2xl border border-navy-100 p-4 sm:grid-cols-2 lg:grid-cols-4');
+      row.innerHTML = `
+        <div class="sm:col-span-2"><label for="med-name-${n}" class="field-label">Medicine name</label><input id="med-name-${n}" data-med="name" class="field" maxlength="80"></div>
+        <div><label for="med-dose-${n}" class="field-label">Dose</label><input id="med-dose-${n}" data-med="dose" class="field" maxlength="40" placeholder="e.g. 1 tablet"></div>
+        <div><label for="med-days-${n}" class="field-label">Number of days</label><input id="med-days-${n}" data-med="days" type="number" min="1" max="365" class="field"></div>
+        <div><label for="med-food-${n}" class="field-label">Food timing</label><select id="med-food-${n}" data-med="food" class="field"><option value="">Select one</option>${FOOD_OPTIONS.map(o => `<option>${o}</option>`).join('')}</select></div>
+        <div class="sm:col-span-2"><span class="field-label">When to take</span><div class="flex flex-wrap gap-4 py-3 text-sm">${DOSE_TIMES.map(t => `<label class="flex items-center gap-2"><input type="checkbox" data-time value="${t}" class="h-4 w-4 accent-blue-900">${t}</label>`).join('')}</div></div>
+        <div class="flex items-end justify-start lg:justify-end"><button type="button" data-remove class="py-3 text-sm font-semibold text-red-700 underline">Remove</button></div>`;
+      row.querySelector('[data-remove]').addEventListener('click', () => {
+        row.remove();
+        if (!$('medicineRows').children.length) addMedicineRow();
+      });
+      $('medicineRows').appendChild(row);
+    }
+
+    function getBmi() {
+      const weight = Number($('recWeight').value);
+      const height = Number($('recHeight').value) / 100;
+      return $('recWeight').validity.valid && $('recHeight').validity.valid && weight > 0 && height > 0
+        ? (weight / (height * height)).toFixed(1) : '';
+    }
+
+    function updateBmi() {
+      const bmi = getBmi();
+      $('bmiResult').textContent = bmi ? `BMI: ${bmi}` : 'BMI is calculated when weight and height are entered.';
+    }
+
+    function printTable(rows, header) {
+      const table = element('table', '');
+      [header, ...rows].filter(Boolean).forEach((cells, i) => {
+        const tr = table.insertRow();
+        cells.forEach(text => tr.appendChild(element(header && i === 0 ? 'th' : 'td', '', text)));
+      });
+      return table;
+    }
+
+    // Returns false and shows a message if something is incomplete.
+    function buildSummary() {
+      const fail = (message, input) => {
+        $('recordError').textContent = message;
+        $('recordError').classList.remove('hidden');
+        input.focus();
+        return false;
+      };
+      $('recordError').classList.add('hidden');
+      const blank = ['recName', 'recDoctor'].map($).find(input => !input.value.trim());
+      if (blank) return fail('Please enter the patient name and doctor.', blank);
+      if (!$('recSys').value !== !$('recDia').value) {
+        return fail('Enter both blood pressure readings, or leave both empty.', $($('recSys').value ? 'recDia' : 'recSys'));
+      }
+
+      const medicines = [];
+      for (const row of $('medicineRows').children) {
+        const get = key => row.querySelector(`[data-med="${key}"]`);
+        const times = [...row.querySelectorAll('[data-time]:checked')].map(box => box.value);
+        const [name, dose, days, food] = ['name', 'dose', 'days', 'food'].map(key => get(key).value.trim());
+        if (!name && !dose && !days && !food && !times.length) continue;
+        if (!name) return fail('Please enter the medicine name.', get('name'));
+        if (!dose) return fail(`Please enter the dose for ${name}.`, get('dose'));
+        if (!food) return fail(`Please choose before or after food for ${name}.`, get('food'));
+        if (!times.length) return fail(`Please choose when to take ${name}.`, row.querySelector('[data-time]'));
+        medicines.push([name, dose, times.join(', '), food, days || '-']);
+      }
+
+      const value = id => $(id).value.trim() || '-';
+      const bp = $('recSys').value ? `${$('recSys').value}/${$('recDia').value} mmHg` : '-';
+      const withUnit = (id, unit) => $(id).value ? $(id).value + unit : '-';
+      $('printArea').replaceChildren(
+        element('h1', '', 'Love With Care Hospital - Patient Summary'),
+        element('h2', '', 'Patient details'),
+        printTable(['recName', 'recId', 'recAge', 'recDate', 'recDoctor'].map(id => [$(id).dataset.label, value(id)])),
+        element('h2', '', 'Vitals'),
+        printTable([['Blood pressure (BP)', bp], ['Temperature', withUnit('recTemp', ' °F')], ['Weight', withUnit('recWeight', ' kg')],
+          ['Height', withUnit('recHeight', ' cm')], ['Body fat', withUnit('recFat', ' %')], ['BMI', getBmi() || '-']]),
+        element('h2', '', 'Medicines'),
+        medicines.length ? printTable(medicines, ['Medicine', 'Dose', 'When', 'Food timing', 'Days']) : element('p', '', 'No medicines entered.'),
+        element('p', '', 'Doctor signature: ______________________')
+      );
+      $('printArea').lastChild.style.marginTop = '48px';
+      return true;
+    }
+
+    function resetRecord() {
+      $('recordForm').reset();
+      $('medicineRows').replaceChildren();
+      $('printArea').replaceChildren();
+      $('recordError').classList.add('hidden');
+      $('recDate').value = todayString();
+      addMedicineRow();
+      updateBmi();
+    }
+
+    function initRecord() {
+      resetRecord();
+      $('addMedicine').addEventListener('click', addMedicineRow);
+      $('recordForm').addEventListener('input', () => {
+        $('recordError').classList.add('hidden');
+        updateBmi();
+      });
+      $('recordForm').addEventListener('submit', event => {
+        event.preventDefault();
+        if (!buildSummary()) return;
+        document.body.classList.add('printing-record');
+        window.print();
+      });
+      window.addEventListener('afterprint', () => document.body.classList.remove('printing-record'));
+      $('clearRecord').addEventListener('click', () => {
+        if (confirm('Clear all patient details?')) resetRecord();
+      });
+    }
+
+    // Animated illustrations used until a real camera stream is added.
+    function drawDemoScene(ctx, scene, t) {
+      const box = (x, y, w, h, colour) => { ctx.fillStyle = colour; ctx.fillRect(x, y, w, h); };
+      const label = (text, x, y, colour = '#fff', size = 16) => {
+        ctx.fillStyle = colour;
+        ctx.font = `bold ${size}px sans-serif`;
+        ctx.fillText(text, x, y);
+      };
+      const cross = (x, y, colour) => { box(x + 10, y, 10, 30, colour); box(x, y + 10, 30, 10, colour); };
+      const person = (x, y, colour, moving = true) => {
+        const step = moving ? Math.sin(t * 7 + x / 40) * 9 : 5;
+        ctx.strokeStyle = '#1e293b';
+        ctx.lineWidth = 7;
+        ctx.beginPath();
+        ctx.moveTo(x, y - 30); ctx.lineTo(x - step, y);
+        ctx.moveTo(x, y - 30); ctx.lineTo(x + step, y);
+        ctx.stroke();
+        box(x - 12, y - 68, 24, 40, colour);
+        ctx.fillStyle = '#c68e6b';
+        ctx.beginPath(); ctx.arc(x, y - 80, 11, 0, Math.PI * 2); ctx.fill();
+      };
+      const walk = (speed, offset = 0) => ((t * speed + offset) % 760 + 760) % 760 - 60;
+      const room = (title, wall = '#cbd5e1') => {
+        box(0, 0, 640, 240, wall);
+        box(0, 240, 640, 120, '#94a3b8');
+        box(230, 45, 180, 34, '#0b2a5b');
+        ctx.textAlign = 'center'; label(title, 320, 68); ctx.textAlign = 'left';
+      };
+      const door = (x, text) => { box(x, 110, 80, 130, '#64748b'); box(x + 62, 175, 8, 8, '#e2e8f0'); label(text, x + 8, 102, '#0b2a5b', 13); };
+
+      if (scene === 0) {            // main entrance
+        room('MAIN ENTRANCE', '#bfdbfe');
+        const open = (Math.sin(t) + 1) * 30;
+        box(220, 100, 200, 140, '#334155');
+        box(220, 100, 100 - open, 140, '#7dd3fc'); box(320 + open, 100, 100 - open, 140, '#7dd3fc');
+        cross(80, 120, '#dc2626'); cross(530, 120, '#dc2626');
+        person(walk(55), 305, '#1d4ed8'); person(walk(-40, 300), 335, '#be185d');
+      } else if (scene === 1) {     // emergency entrance with ambulance
+        room('EMERGENCY', '#fecaca');
+        door(500, 'TRIAGE');
+        const x = Math.min(walk(90), 190);
+        box(x, 215, 170, 80, '#fff'); box(x + 170, 240, 50, 55, '#e2e8f0'); box(x + 178, 247, 30, 22, '#38bdf8');
+        cross(x + 60, 235, '#dc2626');
+        box(x + 70, 202, 40, 13, Math.floor(t * 4) % 2 ? '#dc2626' : '#2563eb');
+        ctx.fillStyle = '#0f172a';
+        [x + 35, x + 180].forEach(w => { ctx.beginPath(); ctx.arc(w, 298, 18, 0, Math.PI * 2); ctx.fill(); });
+        person(450 + Math.sin(t) * 30, 325, '#16a34a');
+      } else if (scene === 2) {     // reception
+        room('RECEPTION');
+        person(150, 250, '#fff', false);
+        box(70, 215, 190, 75, '#1c3c90'); label('HELP DESK', 115, 258);
+        box(480, 110, 100, 55, '#0f172a'); label('TOKEN ' + (101 + Math.floor(t / 6) % 40), 492, 143, '#4ade80', 14);
+        person(300, 305, '#b45309', false); person(Math.max(370, 640 - t % 12 * 60), 315, '#7c3aed', t % 12 < 4.5);
+      } else if (scene === 3) {     // pharmacy
+        room('PHARMACY', '#bbf7d0');
+        for (let row = 0; row < 3; row++) {
+          box(60, 125 + row * 35, 260, 5, '#475569');
+          for (let i = 0; i < 12; i++) box(66 + i * 21, 105 + row * 35, 13, 20, ['#ef4444', '#3b82f6', '#f59e0b', '#fff'][(i + row) % 4]);
+        }
+        person(340 + Math.sin(t * 0.8) * 80, 260, '#fff');
+        box(40, 235, 470, 55, '#166534'); cross(540, 120, '#16a34a');
+        person(180, 340, '#0369a1', false); person(walk(35, 450), 345, '#9f1239');
+      } else if (scene === 4) {     // ward corridor
+        room('WARD CORRIDOR', '#e2e8f0');
+        [40, 150, 450, 550].forEach((x, i) => door(x, 'ROOM ' + (101 + i)));
+        const x = walk(45);
+        box(x + 20, 262, 100, 14, '#fff'); box(x + 25, 255, 30, 8, '#93c5fd'); box(x + 25, 276, 6, 24, '#334155'); box(x + 108, 276, 6, 24, '#334155');
+        person(x, 305, '#0d9488'); person(walk(-30, 200), 340, '#fff');
+      } else {                      // parking
+        box(0, 0, 640, 360, '#475569');
+        for (let i = 0; i < 7; i++) box(40 + i * 95, 40, 4, 110, '#e2e8f0');
+        ['#dc2626', '#f8fafc', '#2563eb', '#facc15'].forEach((c, i) => { const x = 58 + [0, 1, 3, 5][i] * 95; box(x, 55, 60, 90, c); box(x + 8, 75, 44, 24, '#1e293b'); });
+        label('PARKING', 280, 200, '#fff', 24);
+        const x = walk(75);
+        box(x, 235, 120, 50, '#0f766e'); box(x + 35, 243, 40, 34, '#99f6e4');
+        person(walk(-35, 100), 345, '#f97316');
+      }
+    }
+
+    function playDemo(index, name, screen) {
+      const canvas = element('canvas', 'h-full w-full object-contain');
+      canvas.width = 640;
+      canvas.height = 360;
+      canvas.setAttribute('role', 'img');
+      canvas.setAttribute('aria-label', `Animated demo footage: ${name}`);
+      screen.appendChild(canvas);
+      const ctx = canvas.getContext('2d');
+      const started = performance.now();
+      const draw = () => {
+        drawDemoScene(ctx, index % 6, (performance.now() - started) / 1000 + 4);
+        ctx.fillStyle = 'rgba(0, 0, 0, 0.65)';
+        ctx.fillRect(0, 0, 640, 30);
+        ctx.fillStyle = '#fff';
+        ctx.font = 'bold 14px monospace';
+        ctx.fillText('DEMO - NOT A REAL CAMERA', 10, 20);
+        ctx.textAlign = 'right';
+        ctx.fillText(new Date().toLocaleString('en-IN'), 630, 20);
+        ctx.textAlign = 'left';
+      };
+      draw();
+      const timer = setInterval(draw, 80);
+      return () => clearInterval(timer);
+    }
+
+    // Simple screen lock for a demo. It is not real security: anyone can read this in the page source.
+    const STAFF_PASSWORD = '123';
+    const STAFF_KEY = 'sapphirecare-staff';
+    const PROTECTED_PAGES = ['record', 'cctv', 'health', 'report', 'attender'];
+    let staffName = '';
+    try { staffName = sessionStorage.getItem(STAFF_KEY) || ''; } catch (error) { /* Storage blocked. */ }
+
+    function setStaff(name) {
+      staffName = name;
+      try {
+        if (name) sessionStorage.setItem(STAFF_KEY, name);
+        else sessionStorage.removeItem(STAFF_KEY);
+      } catch (error) { /* Login then lasts until the page is reloaded. */ }
+    }
+
+    function initLogin() {
+      $('loginForm').addEventListener('submit', event => {
+        event.preventDefault();
+        const name = $('staffName').value.trim();
+        const wrong = !name ? 'Please enter your staff name.'
+          : $('staffPassword').value !== STAFF_PASSWORD ? 'Wrong password. Please try again.' : '';
+        $('loginError').textContent = wrong;
+        $('loginError').classList.toggle('hidden', !wrong);
+        if (wrong) return $(name ? 'staffPassword' : 'staffName').focus();
+        setStaff(name);
+        $('loginForm').reset();
+        showPage(location.hash.slice(1));
+      });
+      $('logoutButton').addEventListener('click', () => {
+        setStaff('');
+        resetRecord();
+        $('loginForm').reset();
+        goTo('home');
+      });
+    }
+
+
+    // ---- Added features ----
+    const readStore = key => { try { return JSON.parse(localStorage.getItem(key)) || []; } catch (e) { return []; } };
+    const writeStore = (key, v) => { try { localStorage.setItem(key, JSON.stringify(v)); } catch (e) { /* Storage blocked. */ } };
+    let donors = readStore('lwc-donors'), attenders = readStore('lwc-attenders'), alerts = readStore('lwc-alerts');
+    const readings = [];
+
+    function card(lines, label, action) {
+      const box = element('div', 'rounded-2xl bg-white p-4 text-sm shadow-card');
+      lines.forEach((t, i) => box.appendChild(element('p', i ? '' : 'font-bold text-navy-900', t)));
+      if (label) { const b = element('button', 'mt-2 font-semibold text-red-700 underline', label); b.type = 'button'; b.onclick = action; box.appendChild(b); }
+      return box;
+    }
+    const fill = (id, items, empty) => $(id).replaceChildren(...(items.length ? items : [element('p', 'text-sm', empty)]));
+
+    function renderDonors() {
+      const g = $('dSearch').value;
+      fill('donorList', donors.filter(d => g === 'All' || d.group === g).map(d => {
+        const c = card([`${d.group} · ${d.name}`, `Age ${d.age} · ${d.city}`, d.phone], 'Remove', () => { donors.splice(donors.indexOf(d), 1); writeStore('lwc-donors', donors); renderDonors(); });
+        return c;
+      }), 'No donors registered for this group.');
+    }
+    function renderAttenders() {
+      fill('attList', attenders.map(a => card([`${a.patient} · ${a.room}`, `Attender: ${a.name} (${a.phone})`, a.shift], 'Remove', () => { attenders.splice(attenders.indexOf(a), 1); writeStore('lwc-attenders', attenders); renderAttenders(); })), 'No attender assigned yet.');
+    }
+    function renderAlerts() {
+      const line = a => `${a.severity}: ${a.name}, ${a.type}, from ${a.from}, arriving about ${new Date(a.arrive).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}${a.vehicle ? ', ' + a.vehicle : ''}`;
+      $('ambBanner').classList.toggle('hidden', !alerts.length);
+      $('ambBanner').textContent = alerts.length ? `🚨 AMBULANCE INCOMING (${alerts.length}) · ${line(alerts[alerts.length - 1])}` : '';
+      fill('ambList', alerts.map(a => card([line(a)], 'Mark as arrived', () => { alerts.splice(alerts.indexOf(a), 1); writeStore('lwc-alerts', alerts); renderAlerts(); })), 'No ambulance on the way.');
+    }
+    function beep() {
+      try { const c = new AudioContext(), o = c.createOscillator(); o.connect(c.destination); o.frequency.value = 880; o.start(); o.stop(c.currentTime + 0.6); } catch (e) { /* No sound. */ }
+    }
+
+    function assess() {
+      const v = id => $(id).value === '' ? null : Number($(id).value), out = [];
+      let count = 0;
+      const check = (id, name, lo, hi, low, high) => { const x = v(id); if (x === null) return; count++; if (x < lo) out.push(`${name} ${x}: ${low}`); else if (x > hi) out.push(`${name} ${x}: ${high}`); };
+      check('hTemp', 'Temperature', 97, 99.5, 'below normal', 'fever');
+      check('hPulse', 'Pulse', 60, 100, 'slow', 'fast');
+      check('hSys', 'BP upper', 90, 129, 'low', 'raised');
+      check('hDia', 'BP lower', 60, 84, 'low', 'raised');
+      check('hSpo', 'Oxygen', 95, 100, 'low', 'high');
+      check('hResp', 'Breathing', 12, 20, 'slow', 'fast');
+      check('hSugar', 'Fasting sugar', 70, 99, 'low', 'raised');
+      check('hHb', 'Haemoglobin', 12, 17.5, 'low', 'high');
+      if (v('hWeight') && v('hHeight')) check_bmi(v('hWeight') / (v('hHeight') / 100) ** 2);
+      function check_bmi(b) { count++; if (b < 18.5) out.push(`BMI ${b.toFixed(1)}: underweight`); else if (b >= 25) out.push(`BMI ${b.toFixed(1)}: overweight`); }
+      for (let n = 0; n < 8; n++) { const s = $('part' + n); if (s.value !== 'Normal') out.push(`${s.labels[0].textContent}: ${s.value}`); }
+      const over = (id, f) => v(id) !== null && f(v(id));
+      const urgent = over('hSpo', x => x < 92) || over('hSys', x => x >= 180 || x < 80) || over('hDia', x => x >= 120) || over('hPulse', x => x > 130 || x < 40) || over('hResp', x => x > 30 || x < 8) || over('hTemp', x => x >= 104) || over('hSugar', x => x < 54 || x >= 300);
+      const status = urgent ? '🔴 URGENT: see a doctor immediately or call 108' : out.length ? '🟠 Needs doctor review' : count ? '🟢 Entered readings are within range' : 'No readings entered';
+      $('healthResult').classList.remove('hidden');
+      $('healthResult').replaceChildren(element('h2', 'font-heading text-xl font-bold text-navy-900', `${$('hName').value}: ${status}`), ...out.map(t => element('p', 'mt-2 text-sm', '• ' + t)));
+      if (v('hPulse') !== null || v('hSys') !== null || v('hSugar') !== null) addReading($('hName').value, todayString(), v('hPulse'), v('hSys'), v('hSugar'));
+    }
+
+    function addReading(name, date, pulse, sys, sugar) {
+      name = name.trim();
+      readings.push({ name, date, Pulse: pulse, 'BP upper': sys, Sugar: sugar });
+      readings.sort((a, b) => a.date.localeCompare(b.date));
+      if (![...$('rPatient').options].some(o => o.value === name)) $('rPatient').add(new Option(name, name));
+      $('rPatient').value = name;
+      renderReport();
+    }
+    function renderReport() {
+      const mine = readings.filter(r => r.name === $('rPatient').value), m = $('rMetric').value, pts = mine.filter(r => r[m] !== null);
+      if (!pts.length) $('chart').textContent = 'No readings yet for this graph.';
+      else {
+        const max = Math.max(...pts.map(r => r[m])) * 1.2, x = i => pts.length === 1 ? 320 : 50 + i * 540 / (pts.length - 1), y = n => 220 - n / max * 190;
+        $('chart').innerHTML = `<svg viewBox="0 0 640 260" class="w-full" role="img" aria-label="${m} graph"><path d="M40 20V220H620" fill="none" stroke="#93b4f5"/><polyline fill="none" stroke="#1c3c90" stroke-width="3" points="${pts.map((r, i) => x(i) + ',' + y(r[m])).join(' ')}"/>${pts.map((r, i) => `<circle cx="${x(i)}" cy="${y(r[m])}" r="5" fill="#0b2a5b"/><text x="${x(i)}" y="${y(r[m]) - 10}" text-anchor="middle" font-size="14">${Number(r[m])}</text><text x="${x(i)}" y="242" text-anchor="middle" font-size="11">${r.date.slice(5)}</text>`).join('')}</svg>`;
+      }
+      $('reportTable').replaceChildren(printTable(mine.map(r => [r.date, ...['Pulse', 'BP upper', 'Sugar'].map(k => String(r[k] ?? '-'))]), ['Date', 'Pulse', 'BP upper', 'Sugar']));
+      $('reportTable').firstChild.className = 'w-full text-left';
+    }
+
+    const VOICE_LANGS = { 'en-IN': 'English', 'ta-IN': 'தமிழ் (Tamil)', 'hi-IN': 'हिन्दी (Hindi)', 'te-IN': 'తెలుగు (Telugu)', 'ml-IN': 'മലയാളം (Malayalam)', 'kn-IN': 'ಕನ್ನಡ (Kannada)', 'bn-IN': 'বাংলা (Bengali)', 'mr-IN': 'मराठी (Marathi)', 'gu-IN': 'ગુજરાતી (Gujarati)', 'ur-IN': 'اردو (Urdu)', 'ar-SA': 'العربية (Arabic)', 'fr-FR': 'Français', 'es-ES': 'Español', 'zh-CN': '中文' };
+    const VOICE_COMMANDS = [
+      ['ambulance', ['ambulance', 'emergency', 'ஆம்புலன்ஸ்', 'அவசர', 'एम्बुलेंस', 'एंबुलेंस', 'आपातकाल', 'అంబులెన్స్', 'ആംബുലൻസ്', 'ಆಂಬ್ಯುಲೆನ್ಸ್', 'অ্যাম্বুলেন্স', 'रुग्णवाहिका', 'એમ્બ્યુલન્સ', 'ایمبولینس', 'إسعاف', 'urgence', 'urgencia', '救护车']],
+      ['donor', ['blood', 'donor', 'இரத்த', 'ரத்த', 'रक्त', 'खून', 'రక్త', 'രക്ത', 'ರಕ್ತ', 'রক্ত', 'લોહી', 'خون', 'دم', 'sang', 'sangre', '血']],
+      ['doctors', ['doctor', 'மருத்துவர்', 'டாக்டர்', 'डॉक्टर', 'డాక్టర్', 'വൈദ്യ', 'ഡോക്ടർ', 'ವೈದ್ಯ', 'ডাক্তার', 'ડૉક્ટર', 'ڈاکٹر', 'طبيب', 'médecin', 'médico', '医生']],
+      ['report', ['report', 'graph', 'அறிக்கை', 'रिपोर्ट', 'రిపోర్ట్', 'റിപ്പോർട്ട്', 'ವರದಿ', 'রিপোর্ট', 'અહેવાલ', 'رپورٹ', 'تقرير', 'rapport', 'informe', '报告']],
+      ['attender', ['attender', 'attendant', 'உதவியாளர்', 'सहायक', 'సహాయకుడు', 'സഹായി', 'ಸಹಾಯಕ']],
+      ['health', ['body', 'check', 'உடல்', 'शरीर', 'జాంచ్', 'శరీర', 'ശരീര', 'ದೇಹ', 'শরীর']],
+      ['booking', ['book', 'appointment', 'முன்பதிவு', 'अपॉइंटमेंट', 'موعد', 'rendez', 'cita', '预约']],
+      ['home', ['home', 'முகப்பு', 'होम']]
+    ];
+    function runCommand(text) {
+      const hit = VOICE_COMMANDS.find(([, words]) => words.some(w => text.toLowerCase().includes(w)));
+      $('voiceStatus').textContent = `Heard: "${text}"` + (hit ? '' : '. Try "ambulance", "doctor", "blood" or "report".');
+      if (!hit) return;
+      if ('speechSynthesis' in window) speechSynthesis.speak(new SpeechSynthesisUtterance('Opening ' + hit[0]));
+      goTo(hit[0]);
+    }
+
+    function initExtras() {
+      Object.entries(VOICE_LANGS).forEach(([k, v]) => $('voiceLang').add(new Option(v, k)));
+      const Speech = window.SpeechRecognition || window.webkitSpeechRecognition;
+      $('voiceButton').onclick = () => {
+        if (!Speech) return void ($('voiceStatus').textContent = 'Voice is not supported in this browser. Please use Chrome or Edge.');
+        const r = new Speech();
+        r.lang = $('voiceLang').value;
+        r.onresult = e => runCommand(e.results[0][0].transcript);
+        r.onerror = e => { $('voiceStatus').textContent = `Could not hear you (${e.error}). Allow the microphone and check the internet.`; };
+        r.onend = () => { $('voiceButton').textContent = 'Speak'; };
+        try { r.start(); $('voiceButton').textContent = 'Listening…'; $('voiceStatus').textContent = ''; } catch (e) { $('voiceStatus').textContent = 'Microphone could not start.'; }
+      };
+      let depth = 0;
+      window.addEventListener('hashchange', () => { depth++; });
+      $('backButton').onclick = () => { if (depth > 0) { depth -= 2; history.back(); } else goTo('home'); };
+      const backBar = () => $('backBar').classList.toggle('hidden', ['', '#home'].includes(location.hash));
+      window.addEventListener('hashchange', backBar); backBar();
+
+      $('healthForm').onsubmit = e => { e.preventDefault(); assess(); };
+      $('rDate').value = todayString();
+      $('reportForm').onsubmit = e => {
+        e.preventDefault();
+        const v = id => $(id).value === '' ? null : Number($(id).value);
+        if (!$('rName').value.trim() || [v('rPulse'), v('rSys'), v('rSugar')].every(x => x === null)) return alert('Enter a name and at least one reading.');
+        addReading($('rName').value, $('rDate').value, v('rPulse'), v('rSys'), v('rSugar'));
+      };
+      $('rPatient').onchange = $('rMetric').onchange = renderReport;
+      $('printReport').onclick = () => {
+        if (!$('rPatient').value) return alert('Add a reading first.');
+        $('printArea').replaceChildren(element('h1', '', 'Love With Care Hospital - Medical Report'), element('h2', '', `${$('rPatient').value} · Graph: ${$('rMetric').value}`), $('chart').cloneNode(true), $('reportTable').cloneNode(true));
+        document.body.classList.add('printing-record'); window.print();
+      };
+      renderReport();
+      $('donorForm').onsubmit = e => {
+        e.preventDefault();
+        donors.push({ name: $('dName').value, age: $('dAge').value, group: $('dGroup').value, phone: $('dPhone').value, city: $('dCity').value });
+        writeStore('lwc-donors', donors); e.target.reset(); $('dSearch').value = 'All'; renderDonors();
+      };
+      $('dSearch').onchange = renderDonors;
+      $('attForm').onsubmit = e => {
+        e.preventDefault();
+        attenders.push({ patient: $('aPatient').value, room: $('aRoom').value, name: $('aName').value, phone: $('aPhone').value, shift: $('aShift').value });
+        writeStore('lwc-attenders', attenders); e.target.reset(); renderAttenders();
+      };
+      $('ambForm').onsubmit = e => {
+        e.preventDefault();
+        const a = { name: $('mName').value, type: $('mType').value, severity: $('mSeverity').value, from: $('mFrom').value, vehicle: $('mVehicle').value, arrive: Date.now() + $('mEta').value * 60000 };
+        alerts = readStore('lwc-alerts').length ? readStore('lwc-alerts') : alerts;
+        alerts.push(a); writeStore('lwc-alerts', alerts); renderAlerts(); beep();
+        $('ambWhats').href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(`AMBULANCE ALERT: ${a.severity} patient ${a.name}, ${a.type}, from ${a.from}, ETA ${$('mEta').value} min. ${a.vehicle}`)}`;
+        $('ambWhats').classList.remove('hidden');
+        e.target.reset(); window.scrollTo({ top: 0 });
+      };
+      window.addEventListener('storage', e => {
+        if (e.key !== 'lwc-alerts') return;
+        const before = alerts.length; alerts = readStore('lwc-alerts'); renderAlerts(); if (alerts.length > before) beep();
+      });
+      renderDonors(); renderAttenders(); renderAlerts();
+    }
+
+    function initRating() {
+      let chosen = 0;
+      const ratings = readStore('lwc-ratings');
+      const paint = () => [...$('stars').children].forEach((b, i) => { b.classList.toggle('on', i < chosen); b.setAttribute('aria-pressed', String(i + 1 === chosen)); });
+      const summary = () => { $('ratingSummary').textContent = ratings.length ? `Average ${(ratings.reduce((t, r) => t + r.stars, 0) / ratings.length).toFixed(1)} out of 5 (${ratings.length} rating${ratings.length > 1 ? 's' : ''} on this device)` : 'No ratings yet.'; };
+      for (let n = 1; n <= 5; n++) {
+        const b = element('button', 'star', '★');
+        b.type = 'button';
+        b.setAttribute('aria-label', `${n} star${n > 1 ? 's' : ''}`);
+        b.onclick = () => { chosen = n; paint(); $('ratingStatus').textContent = `${n} out of 5 selected`; };
+        $('stars').appendChild(b);
+      }
+      $('ratingForm').onsubmit = e => {
+        e.preventDefault();
+        if (!chosen) return void ($('ratingStatus').textContent = 'Please tap a star first.');
+        ratings.push({ stars: chosen, comment: $('ratingText').value.trim() });
+        writeStore('lwc-ratings', ratings);
+        chosen = 0; paint(); e.target.reset(); summary();
+        $('ratingStatus').textContent = 'Thank you for your rating!';
+      };
+      paint(); summary();
+    }
+
+    function init() {
+      initRating();
+      initExtras();
+      renderHighlights();
+      renderTabs();
+      renderCatalog();
+      populateCategories();
+      populateItems('');
+      renderDynamicFields('');
+      renderStats();
+      renderEfficiency();
+      initCctv();
+      renderDoctors();
+      initRecord();
+      initLogin();
+      $('preferredDate').min = todayString();
+      $('year').textContent = new Date().getFullYear();
+
+      $('menuButton').addEventListener('click', () => {
+        const isHidden = $('mobileMenu').classList.toggle('hidden');
+        $('menuButton').setAttribute('aria-expanded', String(!isHidden));
+      });
+
+      document.addEventListener('click', event => {
+        const button = event.target.closest('button, a');
+        if (!button) return;
+        if (button.dataset.filter) {
+          setFilter(button.dataset.filter);
+          document.querySelector(`[data-filter="${button.dataset.filter}"]`).focus();
+        } else if (button.dataset.viewCategory) {
+          $('catalogSearch').value = '';
+          setFilter(button.dataset.viewCategory);
+          goTo('catalog');
+        } else if (button.dataset.enquireItem) {
+          const item = catalogItems.find(i => i.id === Number(button.dataset.enquireItem));
+          openEnquiry(item.category, item.id);
+        } else if (button.dataset.enquireCategory) {
+          openEnquiry(button.dataset.enquireCategory);
+        } else if (button.getAttribute('href') === location.hash && PAGES.includes(location.hash.slice(1))) {
+          showPage(location.hash.slice(1));
+        }
+      });
+
+      $('catalogSearch').addEventListener('input', renderCatalog);
+      $('clearFilters').addEventListener('click', () => {
+        $('catalogSearch').value = '';
+        setFilter('All');
+      });
+      $('categorySelect').addEventListener('change', event => {
+        populateItems(event.target.value);
+        renderDynamicFields(event.target.value);
+      });
+      $('itemSelect').addEventListener('change', updateItemDetail);
+      $('bookingForm').addEventListener('input', () => {
+        hideFormMessages();
+        updateCalculation();
+      });
+      $('bookingForm').addEventListener('submit', handleSubmit);
+      window.addEventListener('hashchange', () => showPage(location.hash.slice(1)));
+      showPage(location.hash.slice(1));
+    }
+
+    init();
+  </script>
+</body>
+</html>
